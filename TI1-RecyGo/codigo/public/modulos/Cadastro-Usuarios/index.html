@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RecyGo — Criar Conta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="panel-left">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="qr-badge">
+    <div class="qr-icon">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    Acesse pelo QR Code do seu condomínio
+  </div>
+
+  <div class="hero-text">
+    <h1>
+      <span class="line1">Recicle.</span>
+      <span class="line2">Ganhe.</span>
+      <span class="line3">Impacte.</span>
+    </h1>
+    <p>Plataforma de reciclagem para condomínios e residências</p>
+  </div>
+</div>
+
+<div class="panel-right">
+  <div class="form-wrapper">
+
+    <div class="form-header">
+      <h2>Criar nova conta</h2>
+      <p>Preencha os dados abaixo para criar sua conta no RecyGo</p>
+    </div>
+
+    <form id="signupForm" novalidate>
+
+      <div class="form-group">
+        <label for="nome">Nome Completo</label>
+        <div class="input-wrap">
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-Mail</label>
+        <div class="input-wrap">
+          <input type="email" id="email" name="email" placeholder="seu@email.com"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="telefone">Telefone (Opcional)</label>
+        <div class="input-wrap">
+          <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="apartamento">Apartamento</label>
+        <div class="input-wrap">
+          <input type="text" id="apartamento" name="apartamento" placeholder="Ex: 304"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="codigoCondominio">Código do Condomínio</label>
+        <div class="input-wrap condo-wrap">
+          <input type="text" id="codigoCondominio" name="codigoCondominio" placeholder="Ex: C1-2026" autocomplete="off"/>
+          <button type="button" class="btn-lookup" id="btnLookup">Buscar</button>
+        </div>
+        <div class="condo-feedback" id="condoFeedback"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <div class="input-wrap">
+          <input type="password" id="senha" name="senha" placeholder="••••••••"/>
+          <button type="button" class="toggle-pw" data-target="senha">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmar">Confirmar Senha</label>
+        <div class="input-wrap">
+          <input type="password" id="confirmar" name="confirmar" placeholder="••••••••"/>
+          <button type="button" class="toggle-pw" data-target="confirmar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="termos" name="termos"/>
+        <label for="termos">
+          Eu concordo com os <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary">Criar conta</button>
+
+      <div class="divider">ou</div>
+
+      <button type="button" class="btn-google" id="googleBtn">
+        <span class="g-logo"></span>
+        Cadastrar com Google
+      </button>
+
+    </form>
+
+    <p class="login-link">Já tem uma conta? <a href="/modulos/Login/index.html">Entrar</a></p>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.orientacoes-dia {
+  display: grid;
+  gap: var(--esp-4);
+  padding: var(--esp-6);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+.orientacoes-dia__titulo {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.orientacoes-dia__lista {
+  display: grid;
+  gap: var(--esp-3);
+  padding-left: var(--esp-5);
+  line-height: 1.5;
+}
+
+/* Marcador discreto: o vermelho-sangue fica para a ação principal (DESIGN.md) */
+.orientacoes-dia__lista li::marker {
+  color: var(--cor-tinta-suave);
+}

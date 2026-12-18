@@ -1,0 +1,30 @@
+# Dependências e builds
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Variáveis de ambiente locais (cada pasta versiona só o .env.example)
+.env
+.env.*
+!.env.example
+
+# Assistente de IA (arquivo de contexto pessoal do Claude Code)
+CLAUDE.md
+.claude/
+.impeccable/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# RESTHeart / MongoDB locais
+Codigo/restheart/restheart/
+Codigo/restheart/data/

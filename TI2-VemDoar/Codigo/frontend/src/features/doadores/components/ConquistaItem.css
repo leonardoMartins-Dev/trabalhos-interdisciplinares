@@ -1,0 +1,93 @@
+.selo-conquista {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 2px dashed var(--cor-borda-campo);
+  border-radius: 50%;
+  background: var(--cor-trilho);
+  color: var(--cor-placeholder);
+}
+
+.selo-conquista--alcancada {
+  border-style: solid;
+  border-color: var(--cor-sucesso);
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+.selo-conquista__check {
+  position: absolute;
+  right: -0.125rem;
+  bottom: -0.125rem;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--cor-sucesso);
+  color: var(--cor-fundo);
+}
+
+.selo-conquista--compacto {
+  width: 2rem;
+  height: 2rem;
+  border-width: 1px;
+}
+
+.selo-conquista--compacto .selo-conquista__check {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.conquista-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-trilho);
+  overflow-wrap: anywhere;
+}
+
+.conquista-item--conquistada {
+  background: var(--cor-fundo);
+}
+
+.conquista-item__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font-size: var(--texto-xs);
+  font-weight: 650;
+  color: var(--cor-tinta-suave);
+}
+
+.conquista-item--conquistada .conquista-item__estado {
+  color: var(--cor-sucesso);
+}
+
+.conquista-item__titulo {
+  font-size: var(--texto-md);
+  font-weight: 700;
+}
+
+.conquista-item__descricao,
+.conquista-item__detalhe {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.conquista-item__detalhe {
+  width: 100%;
+  margin-top: auto;
+  padding-top: var(--esp-3);
+  border-top: 1px solid var(--cor-linha);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}

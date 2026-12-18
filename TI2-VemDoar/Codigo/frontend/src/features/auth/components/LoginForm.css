@@ -1,0 +1,9 @@
+.login {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+/* Reserva a altura do widget (78px) para a tela não "pular" quando ele carrega */
+.login__recaptcha {
+  min-height: 78px;
+}

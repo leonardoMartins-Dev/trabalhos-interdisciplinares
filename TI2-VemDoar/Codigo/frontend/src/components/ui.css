@@ -1,0 +1,432 @@
+/* Componentes compartilhados: Logo, Campo, Botao, Mensagem, Dialogo */
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: 1.3125rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.logo__simbolo {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+.logo__gota {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.logo--padrao .logo__simbolo {
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+.logo--padrao .logo__nome {
+  color: var(--cor-tinta);
+}
+
+.logo--clara .logo__simbolo {
+  background: var(--cor-sobre-sangue);
+  color: var(--cor-sangue);
+}
+
+.logo--clara .logo__nome {
+  color: var(--cor-sobre-sangue);
+}
+
+/* ---------- Campo ---------- */
+.campo {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.campo__rotulo {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-tinta);
+}
+
+.campo__controle {
+  position: relative;
+}
+
+.campo__entrada {
+  width: 100%;
+  height: var(--altura-campo);
+  padding: 0 0.875rem;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-md);
+  background: var(--cor-fundo);
+  font-size: var(--texto-md); /* 16px: o iPhone não dá zoom ao focar */
+  transition:
+    border-color var(--dur-rapida) ease,
+    box-shadow var(--dur-rapida) ease;
+}
+
+.campo__entrada::placeholder {
+  color: var(--cor-placeholder);
+}
+
+.campo__entrada:hover {
+  border-color: var(--cor-tinta-suave);
+}
+
+.campo__entrada:focus-visible {
+  outline: none;
+  border-color: var(--cor-tinta);
+  box-shadow:
+    0 0 0 1px var(--cor-tinta),
+    0 0 0 5px rgb(36 25 24 / 0.1);
+}
+
+.campo__entrada--com-acessorio {
+  padding-right: 3rem;
+}
+
+.campo__entrada--numeros {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* <textarea> (Campo multilinha): cresce com o texto, o usuário pode esticar na vertical */
+.campo__entrada--area {
+  height: auto;
+  min-height: 8.5rem;
+  padding: 0.75rem 0.875rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.campo--erro .campo__entrada {
+  border-color: var(--cor-erro);
+  background: var(--cor-erro-fundo);
+}
+
+.campo--erro .campo__entrada:focus-visible {
+  border-color: var(--cor-erro);
+  box-shadow:
+    0 0 0 1px var(--cor-erro),
+    0 0 0 5px rgb(180 35 24 / 0.14);
+}
+
+.campo__botao-olho {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: transparent;
+  color: var(--cor-tinta-suave);
+}
+
+.campo__botao-olho:hover {
+  color: var(--cor-tinta);
+  background: var(--cor-trilho);
+}
+
+.campo__dica,
+.campo__erro,
+.campo__aviso {
+  display: flex;
+  gap: 0.375rem;
+  align-items: flex-start;
+  font-size: var(--texto-xs);
+  line-height: 1.4;
+}
+
+.campo__dica {
+  color: var(--cor-tinta-suave);
+}
+
+.campo__erro {
+  color: var(--cor-erro);
+  font-weight: 500;
+}
+
+.campo__aviso {
+  color: var(--cor-tinta-suave);
+}
+
+.campo__erro .icone,
+.campo__aviso .icone,
+.campo__dica .icone {
+  flex: none;
+  margin-top: 0.05em;
+}
+
+/* ---------- Botão ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--raio-lg);
+  font-size: var(--texto-md);
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color var(--dur-rapida) ease,
+    border-color var(--dur-rapida) ease,
+    transform var(--dur-rapida) ease;
+}
+
+.botao:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+}
+
+.botao--largura-total {
+  width: 100%;
+}
+
+.botao--primario {
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+.botao--primario:hover:not(:disabled) {
+  background: var(--cor-sangue-escuro);
+}
+
+.botao--primario:disabled:not(.botao--carregando) {
+  background: #d9a5a2;
+}
+
+.botao--secundario {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: var(--cor-fundo);
+  border-color: var(--cor-linha);
+  color: var(--cor-tinta);
+}
+
+.botao--secundario:hover:not(:disabled) {
+  border-color: var(--cor-borda-campo);
+  background: var(--cor-trilho);
+}
+
+/* Ação que apaga algo (ex.: "Excluir campanha"). Só dentro da confirmação, nunca solta na tela */
+.botao--perigo {
+  background: var(--cor-erro);
+  color: var(--cor-sobre-sangue);
+}
+
+.botao--perigo:hover:not(:disabled) {
+  background: var(--cor-erro-escuro);
+}
+
+.botao--link {
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--cor-sangue-escuro);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.botao--link:hover {
+  color: var(--cor-sangue-profundo);
+}
+
+.botao__indicador {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 700ms linear infinite;
+}
+
+@keyframes girar {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---------- Mensagem ---------- */
+.mensagem {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.875rem 1rem;
+  border: 1px solid;
+  border-radius: var(--raio-md);
+  font-size: var(--texto-sm);
+  line-height: 1.45;
+}
+
+.mensagem__icone {
+  flex: none;
+}
+
+.mensagem__texto {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.mensagem__titulo {
+  font-weight: 650;
+}
+
+.mensagem--erro {
+  background: var(--cor-erro-fundo);
+  border-color: #f1c4bf;
+  color: var(--cor-erro);
+}
+
+.mensagem--erro .mensagem__texto span {
+  color: var(--cor-tinta);
+}
+
+.mensagem--sucesso {
+  background: var(--cor-sucesso-fundo);
+  border-color: #bfdcca;
+  color: var(--cor-sucesso);
+}
+
+.mensagem--sucesso .mensagem__texto span {
+  color: var(--cor-tinta);
+}
+
+.mensagem--info,
+.mensagem--espera {
+  background: var(--cor-trilho);
+  border-color: var(--cor-linha);
+  color: var(--cor-tinta);
+}
+
+/* ---------- Diálogo (componente Dialogo; classes "janela" para não colidir com o .dialogo do molde do Igor) ---------- */
+.janela {
+  width: min(100% - 2rem, 40rem);
+  max-height: min(100dvh - 2rem, 52rem);
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+  color: var(--cor-tinta);
+  box-shadow: var(--sombra-dialogo);
+}
+
+.janela--sm {
+  width: min(100% - 2rem, 28rem);
+}
+
+.janela::backdrop {
+  background: rgb(36 25 24 / 0.55);
+}
+
+.janela[open] {
+  animation: janela-entrar var(--dur-media) var(--ease-saida);
+}
+
+@keyframes janela-entrar {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* Cabeçalho fixo, conteúdo rola, rodapé fixo: os botões ficam sempre à vista */
+.janela__caixa,
+.janela__form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: inherit;
+  min-height: 0;
+}
+
+.janela__form {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.janela__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-5) var(--esp-6) var(--esp-3);
+}
+
+.janela__titulo {
+  font-size: var(--titulo-sm);
+  letter-spacing: -0.02em;
+}
+
+.janela__fechar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: transparent;
+  color: var(--cor-tinta-suave);
+}
+
+.janela__fechar:hover:not(:disabled) {
+  background: var(--cor-trilho);
+  color: var(--cor-tinta);
+}
+
+.janela__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--esp-2) var(--esp-6) var(--esp-6);
+}
+
+.janela__texto {
+  color: var(--cor-tinta-suave);
+  line-height: 1.55;
+}
+
+.janela__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--esp-3);
+  padding: var(--esp-4) var(--esp-6) var(--esp-5);
+  border-top: 1px solid var(--cor-linha);
+}
+
+/* No rodapé, o botão principal tem a mesma altura do secundário */
+.janela__rodape .botao {
+  min-height: 2.75rem;
+}
+
+@media (max-width: 30rem) {
+  .janela__rodape .botao {
+    flex: 1 1 100%;
+  }
+}

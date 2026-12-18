@@ -1,0 +1,19 @@
+.mapa-local {
+  display: block;
+  width: 100%;
+  height: 16rem;
+  border: 0;
+  border-radius: var(--raio-lg);
+  background: var(--cor-trilho);
+}
+
+.mapa-local--vazio {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-4);
+  text-align: center;
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}

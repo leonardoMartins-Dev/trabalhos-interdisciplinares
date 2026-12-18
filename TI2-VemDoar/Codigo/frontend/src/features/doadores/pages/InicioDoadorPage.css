@@ -1,0 +1,154 @@
+.inicio-doador {
+  min-height: 100dvh;
+  background: #faf7f6;
+}
+
+.inicio-doador__conteudo {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding-block: var(--esp-8) var(--esp-12);
+}
+
+.inicio-doador__cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-6);
+}
+
+.inicio-doador__cabecalho h1 {
+  margin-bottom: var(--esp-2);
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-md);
+  letter-spacing: -0.03em;
+}
+
+.inicio-doador__cabecalho p {
+  color: var(--cor-tinta-suave);
+}
+
+.inicio-doador__quiz {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--cor-sangue-escuro);
+  font-size: var(--texto-sm);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.inicio-doador__quiz:hover {
+  text-decoration: underline;
+}
+
+.inicio-doador__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 0.9fr);
+  align-items: start;
+  gap: var(--esp-5);
+  margin-top: var(--esp-5);
+}
+
+.inicio-doador__principal,
+.inicio-doador__lateral {
+  display: grid;
+  min-width: 0;
+  gap: var(--esp-5);
+}
+
+.inicio-outras__cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.inicio-outras__cabecalho a,
+.inicio-doador__sem-outras a {
+  color: var(--cor-sangue-escuro);
+  font-size: var(--texto-xs);
+  font-weight: 650;
+}
+
+.inicio-outras__lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inicio-doador__pre-triagem {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-sangue-selecao);
+  border-radius: var(--raio-lg);
+  background: var(--cor-sangue-claro);
+  color: var(--cor-tinta);
+  text-decoration: none;
+}
+
+.inicio-doador__pre-triagem:hover {
+  border-color: var(--cor-sangue);
+}
+
+.inicio-doador__pre-triagem-icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+.inicio-doador__pre-triagem strong,
+.inicio-doador__pre-triagem small {
+  display: block;
+}
+
+.inicio-doador__pre-triagem small {
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-xs);
+}
+
+.inicio-doador__estado,
+.inicio-doador__sem-outras {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-sm);
+}
+
+@media (max-width: 52rem) {
+  .inicio-doador__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-doador__lateral {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inicio-doador__pre-triagem {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .inicio-doador__cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inicio-doador__lateral {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-doador__pre-triagem {
+    grid-column: auto;
+  }
+}

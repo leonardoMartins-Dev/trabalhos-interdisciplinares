@@ -1,0 +1,331 @@
+/* ── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f0f2f0;
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ── SIDEBAR ───────────────────────────────────────────── */
+.sidebar {
+  width: 60px;
+  min-height: 100vh;
+  background: #fff;
+  border-right: 1px solid #e8eae8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 8px;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+}
+
+.sidebar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9aab9e;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar-icon:hover {
+  background: #f0f7f2;
+  color: #2d6a3f;
+}
+
+.sidebar-icon.active {
+  color: #2d6a3f;
+}
+
+/* ── MAIN CONTENT ──────────────────────────────────────── */
+.main-content {
+  margin-left: 60px;
+  flex: 1;
+  padding: 32px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+/* ── CARD ──────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.09);
+  background: #fff;
+}
+
+/* ── CARD HEADER ───────────────────────────────────────── */
+.card-header {
+  background: #2d6a3f;
+  padding: 28px 36px 0 36px;
+}
+
+.card-header h1 {
+  color: #fff;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.card-header p {
+  color: #a8d5b5;
+  font-size: 0.88rem;
+  margin-bottom: 22px;
+}
+
+/* ── TABS ──────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 11px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #a8d5b5;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.tab.active {
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 700;
+  border-radius: 10px 10px 0 0;
+}
+
+/* ── CARD BODY ─────────────────────────────────────────── */
+.card-body {
+  background: #fff;
+  padding: 0 36px 32px 36px;
+}
+
+/* ── PODIUM ────────────────────────────────────────────── */
+.podium-section {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 0 8px 0;
+}
+
+.podium-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.avatar.gold   { background: #c8a84b; }
+.avatar.silver { background: #7d9a8a; }
+.avatar.bronze { background: #4a8a5c; }
+
+.crown {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+
+.podium-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #222;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.podium-pts {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2d6a3f;
+  text-align: center;
+  margin: 3px 0 8px;
+}
+
+.podium-bar {
+  border-radius: 6px 6px 0 0;
+  width: 110px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+}
+
+.podium-bar.gold   { background: #c8a84b; height: 120px; }
+.podium-bar.silver { background: #8fa89a; height: 86px; }
+.podium-bar.bronze { background: #7bbf87; height: 64px; }
+
+.podium-rank {
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* ── SECTION TITLE ─────────────────────────────────────── */
+.section-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #111;
+  margin: 22px 0 10px;
+}
+
+/* ── BADGES ────────────────────────────────────────────── */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.green  { background: #2d6a3f; color: #fff; }
+.badge.light  { background: #e8f5ee; color: #2d6a3f; border: 1px solid #c2dfc9; }
+.badge.orange { background: #fff3e0; color: #b45309; border: 1px solid #fcd9a0; }
+.badge.gold-b { background: #fffbea; color: #92620a; border: 1px solid #f5d97a; }
+.badge.blue   { background: #e8f4ff; color: #1d5fa8; border: 1px solid #b3d4f5; }
+
+/* ── RANK LIST ─────────────────────────────────────────── */
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  transition: background 0.12s;
+}
+
+.rank-row:hover  { background: #f7fbf8; }
+.rank-row.me     { background: #f0f7f2; }
+
+.rank-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #aaa;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.rank-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: #3a7d52;
+}
+
+.rank-info { flex: 1; min-width: 0; }
+
+.rank-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rank-name {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.rank-you {
+  background: #2d6a3f;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 9999px;
+}
+
+.rank-sub {
+  font-size: 0.78rem;
+  color: #888;
+  margin-top: 2px;
+}
+
+.rank-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.rank-pts-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #2d6a3f;
+  line-height: 1;
+}
+
+.rank-pts-lbl {
+  font-size: 0.72rem;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+.rank-bar-wrap { margin-top: 5px; }
+
+.rank-bar {
+  height: 3px;
+  border-radius: 99px;
+  background: #2d6a3f;
+  min-width: 4px;
+}

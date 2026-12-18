@@ -1,0 +1,46 @@
+.sino {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--cor-trilho);
+  color: var(--cor-tinta);
+  text-decoration: none;
+  transition: background-color var(--dur-rapida) var(--ease-saida);
+}
+
+.sino:hover {
+  background: var(--cor-linha);
+}
+
+.sino:focus-visible {
+  outline: 2px solid var(--cor-tinta);
+  outline-offset: 2px;
+}
+
+/* Na própria tela de notificações o sino fica marcado, como a aba ativa do menu */
+.sino[aria-current="page"] {
+  background: var(--cor-sangue-claro);
+  color: var(--cor-sangue-escuro);
+}
+
+.sino__contador {
+  position: absolute;
+  top: -0.125rem;
+  right: -0.125rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border: 2px solid var(--cor-fundo);
+  border-radius: 999px;
+  background: var(--cor-sangue);
+  font-size: 0.6875rem;
+  font-weight: 750;
+  line-height: 1;
+  color: var(--cor-sobre-sangue);
+  font-variant-numeric: tabular-nums;
+}

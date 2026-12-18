@@ -1,0 +1,44 @@
+.nivel-doador {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  padding: var(--esp-5) var(--esp-6);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-trilho);
+  color: var(--cor-tinta);
+  text-decoration: none;
+}
+
+.nivel-doador:hover {
+  border-color: var(--cor-borda-campo);
+}
+
+.nivel-doador:focus-visible {
+  outline: 2px solid var(--cor-tinta);
+  outline-offset: 2px;
+}
+
+.nivel-doador__icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+.nivel-doador__texto {
+  display: grid;
+  gap: var(--esp-1);
+  font-size: var(--texto-sm);
+  line-height: 1.45;
+  color: var(--cor-tinta-suave);
+}
+
+.nivel-doador__texto strong {
+  font-size: var(--texto-md);
+  color: var(--cor-tinta);
+}

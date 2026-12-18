@@ -1,0 +1,80 @@
+.meus-agendamentos {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.meus-agendamentos__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding-block: var(--esp-8) var(--esp-12);
+}
+
+.meus-agendamentos__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.meus-agendamentos__subtitulo {
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+.meus-agendamentos__estado {
+  padding: var(--esp-8) 0;
+  color: var(--cor-tinta-suave);
+}
+
+.meus-agendamentos__falha {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-3);
+}
+
+/* Celular: uma coluna só, na ordem: próximo agendamento, impacto, orientações, próxima doação,
+   nível e histórico. As duas colunas "somem" (display: contents) e cada bloco entra na grade
+   com a sua posição em `order`. */
+.meus-agendamentos__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-5);
+}
+
+.meus-agendamentos__coluna {
+  display: contents;
+}
+
+.meus-agendamentos__bloco {
+  min-width: 0;
+}
+
+.meus-agendamentos__bloco--proximo { order: 1; }
+.meus-agendamentos__bloco--impacto { order: 2; }
+.meus-agendamentos__bloco--orientacoes { order: 3; }
+.meus-agendamentos__bloco--proxima { order: 4; }
+.meus-agendamentos__bloco--nivel { order: 5; }
+.meus-agendamentos__bloco--historico { order: 6; }
+
+/* Telas largas: coluna principal (próximo, impacto e histórico) e coluna lateral (orientações,
+   próxima doação e nível) */
+@media (min-width: 60rem) {
+  .meus-agendamentos__grade {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--esp-6);
+  }
+
+  .meus-agendamentos__coluna {
+    display: grid;
+    gap: var(--esp-6);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .meus-agendamentos__bloco {
+    order: 0;
+  }
+}

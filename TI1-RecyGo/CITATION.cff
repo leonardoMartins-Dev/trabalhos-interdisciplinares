@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite this software using these metadata."
+type: software
+title: "RecyGo"
+abstract: "O RecyGo é uma plataforma web que incentiva a reciclagem em condomínios residenciais por meio de gamificação (pontos, ranking e conquistas), registro de materiais reciclados e visibilidade do impacto ambiental individual e coletivo, com um painel de acompanhamento para o síndico."
+
+authors:
+  - family-names: "Reis"
+    given-names: "Ana Ayla Pires"
+  - family-names: "Souza"
+    given-names: "Henrique Ignacio Ferreira"
+  - family-names: "Freitas"
+    given-names: "José Venâncio de Carvalho"
+  - family-names: "Avila"
+    given-names: "Leonardo"
+  - family-names: "Macedo"
+    given-names: "Leonardo Martins"
+  - family-names: "Souza"
+    given-names: "Patrick da Lomba Fernandes de"
+  - name-suffix: "Professora"
+    affiliation: "PUC Minas"
+    family-names: "Borlido"
+    given-names: "Isabela"
+  - name-suffix: "Professor"
+    affiliation: "PUC Minas"
+    family-names: "Bruno"
+    given-names: "Ricardo"
+  - name-suffix: "Professor"
+    affiliation: "PUC Minas"
+    given-names: "Luiz Carlos"
+
+keywords:
+  - "Reciclagem"
+  - "Gamificação"
+  - "Condomínios"
+  - "Sustentabilidade"
+  - "ODS 12"
+
+repository-code: "https://github.com/leonardoMartins-Dev/trabalhos-interdisciplinares/tree/main/TI1-RecyGo"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: "2026-06-25"

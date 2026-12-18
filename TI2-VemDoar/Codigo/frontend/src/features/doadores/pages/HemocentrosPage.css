@@ -1,0 +1,53 @@
+.hemocentros {
+  min-height: 100dvh;
+  background: #faf7f6;
+}
+
+.hemocentros__conteudo {
+  width: min(100% - 2rem, 56rem);
+  margin: 0 auto;
+  padding-block: var(--esp-8) var(--esp-12);
+}
+
+.hemocentros__cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-6);
+}
+
+.hemocentros__cabecalho h1 {
+  margin-bottom: var(--esp-2);
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-md);
+  letter-spacing: -0.03em;
+}
+
+.hemocentros__cabecalho p,
+.hemocentros__estado,
+.hemocentros__vazio {
+  color: var(--cor-tinta-suave);
+}
+
+.hemocentros__cabecalho a {
+  flex: none;
+  color: var(--cor-sangue-escuro);
+  font-size: var(--texto-sm);
+  font-weight: 650;
+}
+
+.hemocentros__lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin: var(--esp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 36rem) {
+  .hemocentros__cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

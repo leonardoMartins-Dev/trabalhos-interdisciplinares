@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RecyGo — Cadastro de Condomínio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne','sans-serif'],
+            body: ['DM Sans','sans-serif'],
+          },
+          colors: {
+            g: {
+              50:'#f0faf0', 100:'#d4f0d4', 200:'#a8dfa8',
+              400:'#4caf4c', 600:'#2e7d32', 800:'#1b5e20', 900:'#0d3311',
+            },
+            n: {
+              50:'#fafcf8', 100:'#f5f8f2', 150:'#e8ede3',
+              200:'#d4dace', 300:'#b8c4ae', 400:'#7a8a6e',
+              500:'#4a5240', 600:'#2d3529', 700:'#1a1f17',
+            },
+            s: { 100:'#e8ede0', 300:'#b8c9a0', 500:'#6b8f47' },
+            t: { 50:'#e8f5f5', 400:'#26a69a', 600:'#00796b' },
+            w: { 50:'#fefcf5', 100:'#fef3d0', 400:'#f5c842', 600:'#c4971a' },
+          },
+          borderRadius: { '2xl':'1rem','3xl':'1.25rem','4xl':'1.5rem' },
+          boxShadow: {
+            card:'0 2px 16px rgba(0,0,0,0.07)',
+            green:'0 4px 20px rgba(46,125,50,0.3)',
+            up:'0 -8px 40px rgba(0,0,0,0.12)',
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="bg-n-50 text-n-700 min-h-screen">
+
+
+<div id="screen-step1" class="screen active">
+  <div class="bg-g-600 px-5 pt-6 pb-5 flex-shrink-0">
+    <button onclick="window.location.href='../index.html'" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 border border-white/25 rounded-xl px-3 py-1.5 text-xs font-medium text-white mb-5 transition-colors font-body">
+      <svg width="13" height="13" fill="none" viewBox="0 0 13 13"><path d="M8.5 2L3.5 6.5l5 4.5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Voltar
+    </button>
+    <h2 class="font-display font-extrabold text-xl text-white">Dados do Condomínio</h2>
+    <p class="text-xs text-white/70 mt-0.5 font-light">Informações básicas de identificação</p>
+  </div>
+
+  <div class="bg-white px-5 py-3 border-b border-n-150 flex-shrink-0">
+    <div class="h-1.5 bg-n-150 rounded-full overflow-hidden mb-2">
+      <div class="h-full bg-g-400 rounded-full transition-all duration-500" style="width:25%"></div>
+    </div>
+    <div class="flex justify-between text-[10px] font-semibold text-n-400 uppercase tracking-wider mb-2">
+      <span>Etapa 1 de 4</span><span>25%</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <div class="step-dot w-6 h-2 rounded-full bg-g-600"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-n-150"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-n-150"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-n-150"></div>
+    </div>
+  </div>
+
+  <div class="flex-1 overflow-y-auto">
+    <div class="content-wrap w-full mx-auto px-5 py-5 space-y-4">
+
+      <div class="flex items-start gap-2.5 p-3.5 bg-g-50 border border-g-100 rounded-2xl text-xs text-n-500 leading-relaxed">
+        <span class="text-base flex-shrink-0 mt-0.5">🏢</span>
+        <span>Preencha os dados oficiais do condomínio. Eles aparecerão no painel dos moradores.</span>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-2">Tipo de condomínio <span class="text-red-400">*</span></label>
+        <div id="type-grid" class="grid grid-cols-2 gap-2.5 mb-1">
+          <div class="type-card border-2 border-n-150 rounded-2xl p-3.5 cursor-pointer text-center relative hover:border-g-400 hover:bg-g-50 transition-all" onclick="selType(this,'Residencial')">
+            <div class="chk hidden absolute top-2 right-2 w-4 h-4 bg-g-600 rounded-full items-center justify-center">
+              <svg width="8" height="8" fill="none" viewBox="0 0 8 8"><path d="M1.5 4l1.8 1.8 3-3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="text-2xl block mb-1.5">🏢</span>
+            <p class="font-display font-bold text-xs text-n-700">Residencial</p>
+            <p class="text-[10px] text-n-400 mt-0.5">Apartamentos</p>
+          </div>
+          <div class="type-card border-2 border-n-150 rounded-2xl p-3.5 cursor-pointer text-center relative hover:border-g-400 hover:bg-g-50 transition-all" onclick="selType(this,'Casas em Condomínio')">
+            <div class="chk hidden absolute top-2 right-2 w-4 h-4 bg-g-600 rounded-full items-center justify-center">
+              <svg width="8" height="8" fill="none" viewBox="0 0 8 8"><path d="M1.5 4l1.8 1.8 3-3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="text-2xl block mb-1.5">🏘️</span>
+            <p class="font-display font-bold text-xs text-n-700">Casas</p>
+            <p class="text-[10px] text-n-400 mt-0.5">Loteamento fechado</p>
+          </div>
+          <div class="type-card border-2 border-n-150 rounded-2xl p-3.5 cursor-pointer text-center relative hover:border-g-400 hover:bg-g-50 transition-all" onclick="selType(this,'Misto')">
+            <div class="chk hidden absolute top-2 right-2 w-4 h-4 bg-g-600 rounded-full items-center justify-center">
+              <svg width="8" height="8" fill="none" viewBox="0 0 8 8"><path d="M1.5 4l1.8 1.8 3-3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="text-2xl block mb-1.5">🏬</span>
+            <p class="font-display font-bold text-xs text-n-700">Misto</p>
+            <p class="text-[10px] text-n-400 mt-0.5">Comercial + Residencial</p>
+          </div>
+          <div class="type-card border-2 border-n-150 rounded-2xl p-3.5 cursor-pointer text-center relative hover:border-g-400 hover:bg-g-50 transition-all" onclick="selType(this,'Comercial')">
+            <div class="chk hidden absolute top-2 right-2 w-4 h-4 bg-g-600 rounded-full items-center justify-center">
+              <svg width="8" height="8" fill="none" viewBox="0 0 8 8"><path d="M1.5 4l1.8 1.8 3-3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="text-2xl block mb-1.5">🏪</span>
+            <p class="font-display font-bold text-xs text-n-700">Comercial</p>
+            <p class="text-[10px] text-n-400 mt-0.5">Empresas e salas</p>
+          </div>
+        </div>
+        <p id="type-err" class="field-err">Selecione o tipo de condomínio.</p>
+        <input type="hidden" id="f-tipo">
+      </div>
+
+      <div class="field-group" id="fg-nome">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Nome do condomínio <span class="text-red-400">*</span></label>
+        <input id="f-nome" type="text" placeholder="Ex: Cond. Verde Vida" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">Campo obrigatório.</p>
+      </div>
+
+      <div class="field-group" id="fg-cnpj">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">CNPJ <span class="text-n-300 font-normal normal-case tracking-normal">(opcional)</span></label>
+        <input id="f-cnpj" type="text" placeholder="00.000.000/0000-00" maxlength="18" oninput="maskCnpj(this)" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">CNPJ inválido.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="field-group" id="fg-torres">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Nº de torres <span class="text-red-400">*</span></label>
+          <input id="f-torres" type="number" placeholder="1" min="1" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+          <p class="field-err">Obrigatório.</p>
+        </div>
+        <div class="field-group" id="fg-unidades">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Total de unidades <span class="text-red-400">*</span></label>
+          <input id="f-unidades" type="number" placeholder="48" min="1" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+          <p class="field-err">Obrigatório.</p>
+        </div>
+      </div>
+
+      <div class="pt-1 space-y-2.5">
+        <button onclick="validateStep1()" class="w-full bg-g-600 hover:bg-g-800 text-white font-display font-semibold rounded-2xl py-4 text-sm tracking-wide transition-all shadow-green active:scale-[.98]">
+          Próxima etapa →
+        </button>
+        <button onclick="window.location.href='../index.html'" class="w-full bg-transparent border-[1.5px] border-n-200 hover:border-g-400 hover:text-g-600 text-n-500 font-medium rounded-2xl py-3.5 text-sm transition-all">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="screen-step2" class="screen">
+  <div class="bg-g-600 px-5 pt-6 pb-5 flex-shrink-0">
+    <button onclick="goTo('step1')" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 border border-white/25 rounded-xl px-3 py-1.5 text-xs font-medium text-white mb-5 transition-colors">
+      <svg width="13" height="13" fill="none" viewBox="0 0 13 13"><path d="M8.5 2L3.5 6.5l5 4.5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Etapa anterior
+    </button>
+    <h2 class="font-display font-extrabold text-xl text-white">Endereço</h2>
+    <p class="text-xs text-white/70 mt-0.5 font-light">Localização do condomínio</p>
+  </div>
+  <div class="bg-white px-5 py-3 border-b border-n-150 flex-shrink-0">
+    <div class="h-1.5 bg-n-150 rounded-full overflow-hidden mb-2">
+      <div class="h-full bg-g-400 rounded-full transition-all duration-500" style="width:50%"></div>
+    </div>
+    <div class="flex justify-between text-[10px] font-semibold text-n-400 uppercase tracking-wider mb-2"><span>Etapa 2 de 4</span><span>50%</span></div>
+    <div class="flex items-center gap-1.5">
+      <div class="step-dot w-2 h-2 rounded-full bg-g-400"></div>
+      <div class="step-dot w-6 h-2 rounded-full bg-g-600"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-n-150"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-n-150"></div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto">
+    <div class="content-wrap w-full mx-auto px-5 py-5 space-y-4">
+
+      <div class="field-group" id="fg-cep">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">CEP <span class="text-red-400">*</span></label>
+        <input id="f-cep" type="text" placeholder="00000-000" maxlength="9" oninput="maskCep(this)" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="text-[11px] text-n-400 mt-1">Digite o CEP para preencher o endereço automaticamente</p>
+        <p class="field-err">CEP inválido.</p>
+      </div>
+
+      <div class="field-group" id="fg-logradouro">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Logradouro <span class="text-red-400">*</span></label>
+        <input id="f-logradouro" type="text" placeholder="Rua, Avenida, Alameda..." class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">Campo obrigatório.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="field-group" id="fg-numero">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Número <span class="text-red-400">*</span></label>
+          <input id="f-numero" type="text" placeholder="123" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+          <p class="field-err">Obrigatório.</p>
+        </div>
+        <div class="field-group">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Complemento</label>
+          <input id="f-complemento" type="text" placeholder="Bloco A..." class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        </div>
+      </div>
+
+      <div class="field-group" id="fg-bairro">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Bairro <span class="text-red-400">*</span></label>
+        <input id="f-bairro" type="text" placeholder="Nome do bairro" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">Campo obrigatório.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="field-group col-span-2" id="fg-cidade">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Cidade <span class="text-red-400">*</span></label>
+          <input id="f-cidade" type="text" placeholder="Belo Horizonte" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+          <p class="field-err">Obrigatório.</p>
+        </div>
+        <div class="field-group" id="fg-uf">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">UF <span class="text-red-400">*</span></label>
+          <select id="f-uf" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all">
+            <option value="">--</option>
+            <option>AC</option><option>AL</option><option>AM</option><option>AP</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MG</option><option>MS</option>
+            <option>MT</option><option>PA</option><option>PB</option><option>PE</option>
+            <option>PI</option><option>PR</option><option>RJ</option><option>RN</option>
+            <option>RO</option><option>RR</option><option>RS</option><option>SC</option>
+            <option>SE</option><option>SP</option><option>TO</option>
+          </select>
+          <p class="field-err">Obrigatório.</p>
+        </div>
+      </div>
+
+      <div class="pt-1 space-y-2.5">
+        <button onclick="validateStep2()" class="w-full bg-g-600 hover:bg-g-800 text-white font-display font-semibold rounded-2xl py-4 text-sm tracking-wide transition-all shadow-green active:scale-[.98]">
+          Próxima etapa →
+        </button>
+        <button onclick="goTo('step1')" class="w-full bg-transparent border-[1.5px] border-n-200 hover:border-g-400 hover:text-g-600 text-n-500 font-medium rounded-2xl py-3.5 text-sm transition-all">
+          ← Voltar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="screen-step3" class="screen">
+  <div class="bg-g-600 px-5 pt-6 pb-5 flex-shrink-0">
+    <button onclick="goTo('step2')" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 border border-white/25 rounded-xl px-3 py-1.5 text-xs font-medium text-white mb-5 transition-colors">
+      <svg width="13" height="13" fill="none" viewBox="0 0 13 13"><path d="M8.5 2L3.5 6.5l5 4.5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Etapa anterior
+    </button>
+    <h2 class="font-display font-extrabold text-xl text-white">Coleta & Materiais</h2>
+    <p class="text-xs text-white/70 mt-0.5 font-light">Configure os pontos e dias de coleta</p>
+  </div>
+  <div class="bg-white px-5 py-3 border-b border-n-150 flex-shrink-0">
+    <div class="h-1.5 bg-n-150 rounded-full overflow-hidden mb-2">
+      <div class="h-full bg-g-400 rounded-full transition-all duration-500" style="width:75%"></div>
+    </div>
+    <div class="flex justify-between text-[10px] font-semibold text-n-400 uppercase tracking-wider mb-2"><span>Etapa 3 de 4</span><span>75%</span></div>
+    <div class="flex items-center gap-1.5">
+      <div class="step-dot w-2 h-2 rounded-full bg-g-400"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-g-400"></div>
+      <div class="step-dot w-6 h-2 rounded-full bg-g-600"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-n-150"></div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto">
+    <div class="content-wrap w-full mx-auto px-5 py-5">
+
+      <div class="flex items-center justify-between mb-3">
+        <p class="font-display font-bold text-sm text-n-700">Pontos de coleta</p>
+        <span class="text-[10px] font-semibold bg-n-150 text-n-400 px-2 py-0.5 rounded-full">Opcional — pode adicionar depois</span>
+      </div>
+
+      <div id="coleta-list" class="space-y-3 mb-3"></div>
+
+      <button onclick="addColeta()" class="w-full border-2 border-dashed border-n-200 hover:border-g-400 hover:bg-g-50 hover:text-g-600 rounded-2xl py-3.5 text-sm font-semibold text-n-400 transition-all flex items-center justify-center gap-2 mb-6">
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M7 4v6M4 7h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Adicionar ponto de coleta
+      </button>
+
+      <p class="font-display font-bold text-sm text-n-700 mb-2">Dias de coleta</p>
+      <div class="flex flex-wrap gap-2 mb-1" id="days-grid">
+        <button type="button" onclick="toggleDay(this)" class="day-chip px-3.5 py-2 bg-n-100 border-[1.5px] border-n-200 rounded-full text-xs font-semibold text-n-500 hover:border-g-400 hover:text-g-600 transition-all" data-day="Segunda">Seg</button>
+        <button type="button" onclick="toggleDay(this)" class="day-chip px-3.5 py-2 bg-n-100 border-[1.5px] border-n-200 rounded-full text-xs font-semibold text-n-500 hover:border-g-400 hover:text-g-600 transition-all" data-day="Terça">Ter</button>
+        <button type="button" onclick="toggleDay(this)" class="day-chip px-3.5 py-2 bg-n-100 border-[1.5px] border-n-200 rounded-full text-xs font-semibold text-n-500 hover:border-g-400 hover:text-g-600 transition-all" data-day="Quarta">Qua</button>
+        <button type="button" onclick="toggleDay(this)" class="day-chip px-3.5 py-2 bg-n-100 border-[1.5px] border-n-200 rounded-full text-xs font-semibold text-n-500 hover:border-g-400 hover:text-g-600 transition-all" data-day="Quinta">Qui</button>
+        <button type="button" onclick="toggleDay(this)" class="day-chip px-3.5 py-2 bg-n-100 border-[1.5px] border-n-200 rounded-full text-xs font-semibold text-n-500 hover:border-g-400 hover:text-g-600 transition-all" data-day="Sexta">Sex</button>
+        <button type="button" onclick="toggleDay(this)" class="day-chip px-3.5 py-2 bg-n-100 border-[1.5px] border-n-200 rounded-full text-xs font-semibold text-n-500 hover:border-g-400 hover:text-g-600 transition-all" data-day="Sábado">Sáb</button>
+        <button type="button" onclick="toggleDay(this)" class="day-chip px-3.5 py-2 bg-n-100 border-[1.5px] border-n-200 rounded-full text-xs font-semibold text-n-500 hover:border-g-400 hover:text-g-600 transition-all" data-day="Domingo">Dom</button>
+      </div>
+      
+
+      <div class="mt-4 mb-5">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Horário de coleta <span class="text-red-400">*</span></label>
+        <div class="flex items-center gap-3">
+          <input id="f-hora-ini" type="time" value="07:00" class="flex-1 bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+          <span class="text-sm text-n-400 flex-shrink-0 font-medium">até</span>
+          <input id="f-hora-fim" type="time" value="09:00" class="flex-1 bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        </div>
+      </div>
+
+      <p class="font-display font-bold text-sm text-n-700 mb-2">Materiais aceitos <span class="text-red-400">*</span></p>
+      <p id="mat-err" class="field-err mb-2">Selecione ao menos um material.</p>
+      <div class="space-y-2 mb-6" id="mat-list">
+        <div class="mat-row flex items-center gap-3 p-3.5 bg-white border-[1.5px] border-n-150 rounded-2xl cursor-pointer hover:border-g-300 transition-all active" onclick="toggleMat(this)">
+          <span class="text-lg flex-shrink-0">♻️</span>
+          <span class="flex-1 text-sm font-semibold text-n-700">Plástico</span>
+          <span class="text-xs text-g-600 font-semibold mr-1">50 pts/kg</span>
+          <div class="toggle-sw on w-9 h-5 rounded-full flex-shrink-0 relative flex items-center px-0.5">
+            <div class="knob w-4 h-4 bg-white rounded-full shadow-sm"></div>
+          </div>
+        </div>
+        <div class="mat-row flex items-center gap-3 p-3.5 bg-white border-[1.5px] border-n-150 rounded-2xl cursor-pointer hover:border-g-300 transition-all active" onclick="toggleMat(this)">
+          <span class="text-lg flex-shrink-0">📄</span>
+          <span class="flex-1 text-sm font-semibold text-n-700">Papel / Papelão</span>
+          <span class="text-xs text-g-600 font-semibold mr-1">40 pts/kg</span>
+          <div class="toggle-sw on w-9 h-5 rounded-full flex-shrink-0 relative flex items-center px-0.5">
+            <div class="knob w-4 h-4 bg-white rounded-full shadow-sm"></div>
+          </div>
+        </div>
+        <div class="mat-row flex items-center gap-3 p-3.5 bg-white border-[1.5px] border-n-150 rounded-2xl cursor-pointer hover:border-g-300 transition-all active" onclick="toggleMat(this)">
+          <span class="text-lg flex-shrink-0">🥫</span>
+          <span class="flex-1 text-sm font-semibold text-n-700">Metal / Lata</span>
+          <span class="text-xs text-g-600 font-semibold mr-1">70 pts/kg</span>
+          <div class="toggle-sw on w-9 h-5 rounded-full flex-shrink-0 relative flex items-center px-0.5">
+            <div class="knob w-4 h-4 bg-white rounded-full shadow-sm"></div>
+          </div>
+        </div>
+        <div class="mat-row flex items-center gap-3 p-3.5 bg-white border-[1.5px] border-n-150 rounded-2xl cursor-pointer hover:border-g-300 transition-all" onclick="toggleMat(this)">
+          <span class="flex-shrink-0 flex items-center justify-center w-7 h-7">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.5 2h11l-1.8 10.5A4 4 0 0 1 10.8 16H11a4 4 0 0 1-3.9-3.5L5.5 2Z" stroke="#7a8a6e" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M4 2h14" stroke="#7a8a6e" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8.5 20h5M11 16v4" stroke="#7a8a6e" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="flex-1 text-sm font-semibold text-n-700">Vidro</span>
+          <span class="text-xs text-n-400 font-semibold mr-1">35 pts/kg</span>
+          <div class="toggle-sw off w-9 h-5 rounded-full flex-shrink-0 relative flex items-center px-0.5">
+            <div class="knob w-4 h-4 bg-white rounded-full shadow-sm"></div>
+          </div>
+        </div>
+        <div class="mat-row flex items-center gap-3 p-3.5 bg-white border-[1.5px] border-n-150 rounded-2xl cursor-pointer hover:border-g-300 transition-all" onclick="toggleMat(this)">
+          <span class="text-lg flex-shrink-0">📱</span>
+          <span class="flex-1 text-sm font-semibold text-n-700">Eletrônicos</span>
+          <span class="text-xs text-n-400 font-semibold mr-1">120 pts/kg</span>
+          <div class="toggle-sw off w-9 h-5 rounded-full flex-shrink-0 relative flex items-center px-0.5">
+            <div class="knob w-4 h-4 bg-white rounded-full shadow-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="validateStep3()" class="w-full bg-g-600 hover:bg-g-800 text-white font-display font-semibold rounded-2xl py-4 text-sm tracking-wide transition-all shadow-green active:scale-[.98]">
+          Próxima etapa →
+        </button>
+        <button onclick="goTo('step2')" class="w-full bg-transparent border-[1.5px] border-n-200 hover:border-g-400 hover:text-g-600 text-n-500 font-medium rounded-2xl py-3.5 text-sm transition-all">
+          ← Voltar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="screen-step4" class="screen">
+  <div class="bg-g-600 px-5 pt-6 pb-5 flex-shrink-0">
+    <button onclick="goTo('step3')" class="inline-flex items-center gap-1.5 bg-white/20 hover:bg-white/30 border border-white/25 rounded-xl px-3 py-1.5 text-xs font-medium text-white mb-5 transition-colors">
+      <svg width="13" height="13" fill="none" viewBox="0 0 13 13"><path d="M8.5 2L3.5 6.5l5 4.5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Etapa anterior
+    </button>
+    <h2 class="font-display font-extrabold text-xl text-white">Responsável & Revisão</h2>
+    <p class="text-xs text-white/70 mt-0.5 font-light">Confirme os dados antes de cadastrar</p>
+  </div>
+  <div class="bg-white px-5 py-3 border-b border-n-150 flex-shrink-0">
+    <div class="h-1.5 bg-n-150 rounded-full overflow-hidden mb-2">
+      <div class="h-full bg-g-400 rounded-full transition-all duration-500" style="width:100%"></div>
+    </div>
+    <div class="flex justify-between text-[10px] font-semibold text-n-400 uppercase tracking-wider mb-2"><span>Etapa 4 de 4</span><span>100%</span></div>
+    <div class="flex items-center gap-1.5">
+      <div class="step-dot w-2 h-2 rounded-full bg-g-400"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-g-400"></div>
+      <div class="step-dot w-2 h-2 rounded-full bg-g-400"></div>
+      <div class="step-dot w-6 h-2 rounded-full bg-g-600"></div>
+    </div>
+  </div>
+  <div class="flex-1 overflow-y-auto">
+    <div class="content-wrap w-full mx-auto px-5 py-5 space-y-4">
+
+      <p class="font-display font-bold text-sm text-n-700">Responsável pelo cadastro</p>
+
+      <div class="field-group" id="fg-resp-nome">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Nome completo <span class="text-red-400">*</span></label>
+        <input id="f-resp-nome" type="text" placeholder="Nome do síndico ou administrador" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">Campo obrigatório.</p>
+      </div>
+
+      <div class="field-group" id="fg-cpf">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">CPF <span class="text-red-400">*</span></label>
+        <input id="f-cpf" type="text" placeholder="000.000.000-00" maxlength="14" oninput="maskCpf(this)" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">CPF inválido.</p>
+      </div>
+
+      <div class="field-group" id="fg-resp-email">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">E-mail <span class="text-red-400">*</span></label>
+        <input id="f-resp-email" type="email" placeholder="sindico@email.com" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">E-mail inválido.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="field-group" id="fg-tel">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Telefone <span class="text-red-400">*</span></label>
+          <input id="f-tel" type="tel" placeholder="(31) 99999-9999" maxlength="15" oninput="maskTel(this)" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+          <p class="field-err">Telefone inválido.</p>
+        </div>
+        <div class="field-group" id="fg-cargo">
+          <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Cargo <span class="text-red-400">*</span></label>
+          <select id="f-cargo" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all">
+            <option value="">Selecione</option>
+            <option>Síndico</option>
+            <option>Subsíndico</option>
+            <option>Administradora</option>
+            <option>Zelador</option>
+          </select>
+          <p class="field-err">Obrigatório.</p>
+        </div>
+      </div>
+
+      <div class="field-group" id="fg-senha">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Senha <span class="text-red-400">*</span></label>
+        <input id="f-senha" type="password" placeholder="Mínimo 8 caracteres" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">Mínimo 8 caracteres.</p>
+      </div>
+
+      <div class="field-group" id="fg-senha2">
+        <label class="block text-[11px] font-semibold text-n-500 uppercase tracking-widest mb-1.5">Confirmar senha <span class="text-red-400">*</span></label>
+        <input id="f-senha2" type="password" placeholder="Repita a senha" class="w-full bg-n-100 border-[1.5px] border-n-150 rounded-2xl px-4 py-3.5 text-sm text-n-700 outline-none focus:border-g-400 focus:bg-g-50 transition-all"/>
+        <p class="field-err">As senhas não coincidem.</p>
+      </div>
+
+      <p class="font-display font-bold text-sm text-n-700 pt-2">Revisão dos dados</p>
+
+      <div class="review-section bg-white border border-n-150 rounded-3xl p-4 transition-colors">
+        <div class="flex items-center justify-between mb-3">
+          <p class="font-display font-bold text-sm text-n-700">Dados do condomínio</p>
+          <button onclick="goTo('step1')" class="text-xs text-g-600 font-semibold hover:underline">✏️ Editar</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between py-1.5 border-b border-n-100 text-xs"><span class="text-n-400">Nome</span><span id="rv-nome" class="font-semibold text-n-700 text-right">—</span></div>
+          <div class="flex justify-between py-1.5 border-b border-n-100 text-xs"><span class="text-n-400">Tipo</span><span id="rv-tipo" class="font-semibold text-n-700">—</span></div>
+          <div class="flex justify-between py-1.5 text-xs"><span class="text-n-400">Torres / Unidades</span><span id="rv-torres" class="font-semibold text-n-700">—</span></div>
+        </div>
+      </div>
+
+      <div class="review-section bg-white border border-n-150 rounded-3xl p-4 transition-colors">
+        <div class="flex items-center justify-between mb-3">
+          <p class="font-display font-bold text-sm text-n-700">Endereço</p>
+          <button onclick="goTo('step2')" class="text-xs text-g-600 font-semibold hover:underline">✏️ Editar</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between py-1.5 border-b border-n-100 text-xs"><span class="text-n-400">Logradouro</span><span id="rv-logradouro" class="font-semibold text-n-700 text-right ml-4">—</span></div>
+          <div class="flex justify-between py-1.5 border-b border-n-100 text-xs"><span class="text-n-400">Bairro</span><span id="rv-bairro" class="font-semibold text-n-700">—</span></div>
+          <div class="flex justify-between py-1.5 text-xs"><span class="text-n-400">Cidade / UF</span><span id="rv-cidade" class="font-semibold text-n-700">—</span></div>
+        </div>
+      </div>
+
+      <div class="review-section bg-white border border-n-150 rounded-3xl p-4 transition-colors">
+        <div class="flex items-center justify-between mb-3">
+          <p class="font-display font-bold text-sm text-n-700">Coleta & Materiais</p>
+          <button onclick="goTo('step3')" class="text-xs text-g-600 font-semibold hover:underline">✏️ Editar</button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between py-1.5 border-b border-n-100 text-xs"><span class="text-n-400">Dias</span><span id="rv-dias" class="font-semibold text-n-700 text-right ml-4">—</span></div>
+          <div class="flex justify-between py-1.5 border-b border-n-100 text-xs"><span class="text-n-400">Horário</span><span id="rv-horario" class="font-semibold text-n-700">—</span></div>
+          <div class="py-1.5 text-xs"><span class="text-n-400 block mb-1.5">Materiais aceitos</span><div id="rv-materiais" class="flex flex-wrap gap-1.5"></div></div>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-2.5 p-3.5 bg-w-50 border border-w-100 rounded-2xl text-xs text-yellow-800 leading-relaxed">
+        <span class="text-base flex-shrink-0 mt-0.5">⚠️</span>
+        <span>Ao confirmar, o condomínio será cadastrado e um <strong>QR Code único</strong> será gerado para os moradores.</span>
+      </div>
+
+      <div class="space-y-2.5 pt-1">
+        <button onclick="validateStep4()" class="w-full bg-g-600 hover:bg-g-800 text-white font-display font-semibold rounded-2xl py-4 text-sm tracking-wide transition-all shadow-green active:scale-[.98]">
+          ✅ Confirmar cadastro
+        </button>
+        <button onclick="goTo('step3')" class="w-full bg-transparent border-[1.5px] border-n-200 hover:border-g-400 hover:text-g-600 text-n-500 font-medium rounded-2xl py-3.5 text-sm transition-all">
+          ← Voltar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="screen-success" class="screen">
+  <div class="flex-1 bg-gradient-to-b from-g-800 via-g-600 to-s-500 flex flex-col items-center justify-center px-7 py-12 text-center">
+    <div class="w-20 h-20 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center text-4xl mb-6" style="animation:popIn .5s cubic-bezier(.175,.885,.32,1.275) both">✅</div>
+    <h2 class="font-display font-extrabold text-3xl text-white leading-tight mb-3">Condomínio<br>cadastrado!</h2>
+    <p class="text-sm text-white/75 leading-relaxed mb-7 max-w-xs">
+      O <strong id="success-nome" class="text-white">condomínio</strong> foi registrado com sucesso. Compartilhe o QR Code com os moradores.
+    </p>
+
+    <div class="bg-white rounded-[20px] p-6 shadow-[0_8px_32px_rgba(0,0,0,.15)] mb-6 w-full max-w-xs">
+      <svg width="140" height="140" viewBox="0 0 120 120" fill="none" class="mx-auto">
+        <rect x="4" y="4" width="36" height="36" rx="4" stroke="#1b5e20" stroke-width="3"/>
+        <rect x="14" y="14" width="16" height="16" rx="2" fill="#1b5e20"/>
+        <rect x="80" y="4" width="36" height="36" rx="4" stroke="#1b5e20" stroke-width="3"/>
+        <rect x="90" y="14" width="16" height="16" rx="2" fill="#1b5e20"/>
+        <rect x="4" y="80" width="36" height="36" rx="4" stroke="#1b5e20" stroke-width="3"/>
+        <rect x="14" y="90" width="16" height="16" rx="2" fill="#1b5e20"/>
+        <rect x="48" y="4" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="58" y="4" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="68" y="4" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="48" y="14" width="6" height="6" rx="1" fill="#1b5e20" opacity=".5"/>
+        <rect x="68" y="14" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="48" y="24" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="58" y="24" width="6" height="6" rx="1" fill="#1b5e20" opacity=".6"/>
+        <rect x="4" y="48" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="14" y="48" width="6" height="6" rx="1" fill="#1b5e20" opacity=".5"/>
+        <rect x="24" y="48" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="48" y="48" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="58" y="48" width="6" height="6" rx="1" fill="#1b5e20" opacity=".4"/>
+        <rect x="68" y="48" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="78" y="48" width="6" height="6" rx="1" fill="#1b5e20" opacity=".7"/>
+        <rect x="88" y="48" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="108" y="48" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="4" y="58" width="6" height="6" rx="1" fill="#1b5e20" opacity=".5"/>
+        <rect x="24" y="58" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="48" y="58" width="6" height="6" rx="1" fill="#1b5e20" opacity=".6"/>
+        <rect x="68" y="58" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="88" y="58" width="6" height="6" rx="1" fill="#1b5e20" opacity=".4"/>
+        <rect x="108" y="58" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="4" y="68" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="24" y="68" width="6" height="6" rx="1" fill="#1b5e20" opacity=".7"/>
+        <rect x="58" y="68" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="78" y="68" width="6" height="6" rx="1" fill="#1b5e20" opacity=".4"/>
+        <rect x="98" y="68" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="48" y="78" width="6" height="6" rx="1" fill="#1b5e20" opacity=".5"/>
+        <rect x="58" y="78" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="78" y="78" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="48" y="88" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="68" y="88" width="6" height="6" rx="1" fill="#1b5e20" opacity=".6"/>
+        <rect x="88" y="88" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="108" y="88" width="6" height="6" rx="1" fill="#1b5e20" opacity=".4"/>
+        <rect x="58" y="98" width="6" height="6" rx="1" fill="#1b5e20" opacity=".7"/>
+        <rect x="78" y="98" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="98" y="98" width="6" height="6" rx="1" fill="#1b5e20" opacity=".5"/>
+        <rect x="48" y="108" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="68" y="108" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="88" y="108" width="6" height="6" rx="1" fill="#1b5e20" opacity=".6"/>
+        <rect x="108" y="108" width="6" height="6" rx="1" fill="#1b5e20"/>
+        <rect x="50" y="50" width="20" height="20" rx="4" fill="white"/>
+        <rect x="53" y="53" width="14" height="14" rx="3" fill="#2e7d32"/>
+        <text x="60" y="63" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="8" fill="white">R</text>
+      </svg>
+      <p class="text-xs text-n-400 mt-3 font-medium">Código do condomínio</p>
+      <p id="success-code" class="font-display font-extrabold text-xl text-g-800 tracking-[.15em] mt-1">VV-2025</p>
+    </div>
+
+    <div class="bg-white rounded-2xl p-4 w-full max-w-xs text-left mb-6 shadow-card">
+      <div class="flex justify-between py-2 border-b border-n-100 text-xs"><span class="text-n-400">Condomínio</span><span id="s-nome" class="font-semibold text-n-700">—</span></div>
+      <div class="flex justify-between py-2 border-b border-n-100 text-xs"><span class="text-n-400">Unidades</span><span id="s-unidades" class="font-semibold text-n-700">—</span></div>
+      <div class="flex justify-between py-2 border-b border-n-100 text-xs"><span class="text-n-400">Pontos de coleta</span><span id="s-pontos" class="font-semibold text-n-700">—</span></div>
+      <div class="flex justify-between py-2 border-b border-n-100 text-xs"><span class="text-n-400">Dias de coleta</span><span id="s-dias" class="font-semibold text-n-700">—</span></div>
+      <div class="flex justify-between py-2 text-xs"><span class="text-n-400">Responsável</span><span id="s-resp" class="font-semibold text-n-700 text-right ml-4">—</span></div>
+    </div>
+
+    <div class="w-full max-w-xs space-y-2.5">
+      <div class="bg-white/10 rounded-2xl px-4 py-3 flex items-center gap-3">
+        <svg id="countdown-ring" width="32" height="32" viewBox="0 0 32 32" class="flex-shrink-0 -rotate-90">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
+          <circle id="countdown-arc" cx="16" cy="16" r="13" fill="none" stroke="white" stroke-width="3"
+            stroke-dasharray="81.68" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/>
+        </svg>
+        <p class="text-xs text-white/80 font-medium flex-1">
+          Voltando ao cadastro em <strong id="countdown-num" class="text-white">3</strong>s…
+        </p>
+      </div>
+
+      <button onclick="skipToHub()" class="w-full bg-white text-g-800 font-display font-bold rounded-2xl py-4 text-sm shadow-card active:scale-[.98] transition-all">
+        + Novo cadastro agora
+      </button>
+      <button onclick="alert('Em produção: compartilhamento por link, PDF ou WhatsApp.')" class="w-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-medium rounded-2xl py-3.5 text-sm transition-all">
+        📤 Compartilhar QR Code
+      </button>
+
+      <div class="mt-2">
+        <button onclick="toggleJson()" class="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white/70 hover:text-white font-medium rounded-2xl py-3 text-xs transition-all flex items-center justify-center gap-2">
+          <svg width="13" height="13" fill="none" viewBox="0 0 13 13"><rect x="1" y="1" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4.5h5M4 6.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Ver JSON salvo
+        </button>
+        <div id="json-viewer" class="hidden mt-2 bg-g-900/80 backdrop-blur rounded-2xl p-4 text-left max-h-64 overflow-y-auto">
+          <pre id="json-content" class="text-[10px] text-green-300 font-mono leading-relaxed whitespace-pre-wrap break-all"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="app.js"></script>
+</body>
+</html>

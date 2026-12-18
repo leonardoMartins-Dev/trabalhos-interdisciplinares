@@ -1,0 +1,217 @@
+.equipe {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.equipe__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  align-content: start;
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding-block: var(--esp-6) var(--esp-12);
+}
+
+.equipe__titulo {
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.equipe__subtitulo {
+  max-width: 62ch;
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+.equipe__carregando {
+  color: var(--cor-tinta-suave);
+}
+
+.equipe__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-6);
+}
+
+/* Cartão branco, igual ao da tela de Horários */
+.equipe__cartao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-5);
+  min-width: 0;
+  padding: var(--esp-5);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+.equipe__titulo-cartao {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.equipe__subtitulo-cartao {
+  font-size: var(--texto-md);
+  font-weight: 700;
+}
+
+/* Dados da conta (só leitura) */
+.equipe__conta {
+  display: grid;
+  gap: var(--esp-3);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--cor-linha);
+}
+
+.equipe__conta-dados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--esp-3);
+  margin: 0;
+}
+
+.equipe__conta-dados div {
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-md);
+  background: var(--cor-trilho);
+}
+
+.equipe__conta-dados dt {
+  font-size: var(--texto-xs);
+  color: var(--cor-tinta-suave);
+}
+
+.equipe__conta-dados dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.equipe__rodape {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--cor-linha);
+}
+
+/* Lista da equipe */
+.equipe__cabecalho-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.equipe__contagem {
+  margin-top: var(--esp-1);
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.equipe__lista {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipe__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-lg);
+}
+
+.equipe__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--cor-sangue-escuro);
+  background: var(--cor-sangue-claro);
+}
+
+.equipe__pessoa {
+  min-width: 0;
+}
+
+.equipe__nome {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.equipe__registro {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.equipe__cargo {
+  justify-self: start;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.equipe__cargo--enfermeiro {
+  color: var(--cor-sucesso);
+  background: var(--cor-sucesso-fundo);
+}
+
+.equipe__cargo--funcionario {
+  color: var(--cor-tinta-suave);
+  background: var(--cor-trilho);
+}
+
+/* No celular, cargo e "Remover" descem para a linha de baixo */
+.equipe__item .equipe__cargo {
+  grid-column: 2;
+}
+
+.equipe__remover {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+/* Data de nascimento e cargo lado a lado na janela */
+.equipe__par {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--esp-4);
+}
+
+@media (min-width: 40rem) {
+  .equipe__cartao {
+    padding: var(--esp-6);
+  }
+
+  .equipe__item {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .equipe__item .equipe__cargo {
+    grid-column: auto;
+  }
+
+  .equipe__remover {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .equipe__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}

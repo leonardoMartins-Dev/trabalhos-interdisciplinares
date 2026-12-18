@@ -1,0 +1,256 @@
+[
+  {
+    "_id": "visitanteCriaConta",
+    "roles": [
+      "$unauthenticated"
+    ],
+    "priority": 100,
+    "predicate": "method(POST) and path('/users') and bson-request-whitelist(_id, password, roles, perfilId, cpf, cnpj) and (bson-request-prop-equals(key=roles, value='[\"doador\"]') or bson-request-prop-equals(key=roles, value='[\"hemocentro\"]'))"
+  },
+  {
+    "_id": "doadorLePublico",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(GET) and (path-prefix('/campanhas') or path-prefix('/hemocentros') or path-prefix('/horariosDisponiveis') or path-prefix('/agendamentos'))",
+    "mongo": {
+      "projectResponse": {
+        "cnpj": 0,
+        "email": 0
+      }
+    }
+  },
+  {
+    "_id": "doadorLeSeuCadastro",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(GET) and path-prefix('/doadores')",
+    "mongo": {
+      "readFilter": {
+        "email": "@user.sub"
+      }
+    }
+  },
+  {
+    "_id": "doadorCriaSeuCadastro",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(POST) and path('/doadores')",
+    "mongo": {
+      "mergeRequest": {
+        "email": "@user.sub"
+      }
+    }
+  },
+  {
+    "_id": "doadorAlteraSeuCadastro",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(PATCH) and path-template('/doadores/{id}') and bson-request-whitelist(nome, telefone, pesoMenor50kg, tipoSanguineo, sexo, notificacoesLidasEm)",
+    "mongo": {
+      "writeFilter": {
+        "email": "@user.sub"
+      }
+    }
+  },
+  {
+    "_id": "doadorCriaAgendamento",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(POST) and path('/agendamentos') and bson-request-prop-equals(key=status, value='\"PENDENTE\"')",
+    "mongo": {
+      "mergeRequest": {
+        "doadorId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "doadorAlteraSeuAgendamento",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(PATCH) and path-template('/agendamentos/{id}') and (bson-request-prop-equals(key=status, value='\"CANCELADO\"') and bson-request-whitelist(status) or bson-request-whitelist(presencaConfirmadaEm))",
+    "mongo": {
+      "writeFilter": {
+        "doadorId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "doadorPreTriagem",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "(method(GET) or method(POST)) and path-prefix('/preTriagens')",
+    "mongo": {
+      "readFilter": {
+        "doadorId": "@user.perfilId"
+      },
+      "mergeRequest": {
+        "doadorId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "doadorRegistraInteracao",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(POST) and path('/interacoesCampanha') and bson-request-whitelist(campanhaId, doadorId, tipo, dia) and (bson-request-prop-equals(key=tipo, value='\"VISUALIZACAO\"') or bson-request-prop-equals(key=tipo, value='\"INTERESSE\"'))",
+    "mongo": {
+      "mergeRequest": {
+        "doadorId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "doadorLeSuasInteracoes",
+    "roles": [
+      "doador"
+    ],
+    "priority": 100,
+    "predicate": "method(GET) and path-prefix('/interacoesCampanha')",
+    "mongo": {
+      "readFilter": {
+        "doadorId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "hemocentroLe",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(GET) and (path-prefix('/campanhas') or path-prefix('/hemocentros') or path-prefix('/horariosDisponiveis') or path-prefix('/agendamentos'))"
+  },
+  {
+    "_id": "hemocentroLeInteracoes",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(GET) and path-prefix('/interacoesCampanha')"
+  },
+  {
+    "_id": "hemocentroLeDoadores",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(GET) and path-prefix('/doadores')",
+    "mongo": {
+      "projectResponse": {
+        "cpf": 0,
+        "email": 0,
+        "dataNascimento": 0
+      }
+    }
+  },
+  {
+    "_id": "hemocentroSomaDoacao",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(PATCH) and path-template('/doadores/{id}') and bson-request-whitelist(qtdDoacoes, rank)"
+  },
+  {
+    "_id": "hemocentroCriaSeuCadastro",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(POST) and path('/hemocentros')",
+    "mongo": {
+      "mergeRequest": {
+        "email": "@user.sub"
+      }
+    }
+  },
+  {
+    "_id": "hemocentroAlteraSeuCadastro",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(PATCH) and path-template('/hemocentros/{id}') and bson-request-whitelist(nome, telefone, endereco, localColeta, funcionarios)",
+    "mongo": {
+      "writeFilter": {
+        "email": "@user.sub"
+      }
+    }
+  },
+  {
+    "_id": "hemocentroCriaCampanha",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(POST) and path('/campanhas')",
+    "mongo": {
+      "mergeRequest": {
+        "hemocentroId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "hemocentroAlteraSuasCampanhas",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "(method(PATCH) or method(DELETE)) and path-template('/campanhas/{id}')",
+    "mongo": {
+      "writeFilter": {
+        "hemocentroId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "hemocentroCriaHorario",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(POST) and path('/horariosDisponiveis')",
+    "mongo": {
+      "mergeRequest": {
+        "hemocentroId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "hemocentroRemoveSeuHorario",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(DELETE) and path-template('/horariosDisponiveis/{id}')",
+    "mongo": {
+      "writeFilter": {
+        "hemocentroId": "@user.perfilId"
+      }
+    }
+  },
+  {
+    "_id": "hemocentroAlteraAgendamento",
+    "roles": [
+      "hemocentro"
+    ],
+    "priority": 100,
+    "predicate": "method(PATCH) and path-template('/agendamentos/{id}') and bson-request-whitelist(status)"
+  }
+]

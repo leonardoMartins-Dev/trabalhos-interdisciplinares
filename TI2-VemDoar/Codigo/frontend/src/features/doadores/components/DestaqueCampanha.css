@@ -1,0 +1,112 @@
+.inicio-secao__titulo {
+  margin-bottom: var(--esp-3);
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.inicio-destaque__cartao,
+.inicio-destaque__vazio {
+  overflow: hidden;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+  box-shadow: var(--sombra-aba);
+}
+
+.inicio-destaque__imagem {
+  display: flex;
+  min-height: 9.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: var(--esp-4);
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(255 255 255 / 0.5), transparent 40%),
+    linear-gradient(135deg, #dce5eb, #aebfce);
+}
+
+.inicio-destaque__gota {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--raio-sm);
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+.inicio-destaque__conteudo {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+}
+
+.inicio-destaque__hemocentro,
+.inicio-destaque__descricao {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-sm);
+}
+
+.inicio-destaque__nome {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  letter-spacing: -0.02em;
+}
+
+.inicio-destaque__nome a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.inicio-destaque__nome a:hover {
+  color: var(--cor-sangue-escuro);
+  text-decoration: underline;
+}
+
+.inicio-destaque__dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4) var(--esp-6);
+  margin: 0;
+}
+
+.inicio-destaque__dados div {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.inicio-destaque__dados dt {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-xs);
+}
+
+.inicio-destaque__dados dd {
+  font-weight: 700;
+}
+
+.inicio-destaque__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.inicio-destaque__acoes .botao {
+  text-decoration: none;
+}
+
+.inicio-destaque__erro {
+  color: var(--cor-erro);
+  font-size: var(--texto-sm);
+}
+
+.inicio-destaque__vazio {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-3);
+  padding: var(--esp-6);
+}
+
+.inicio-destaque__vazio p {
+  color: var(--cor-tinta-suave);
+}

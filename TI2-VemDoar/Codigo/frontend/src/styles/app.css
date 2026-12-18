@@ -1,0 +1,435 @@
+/*
+ * Estrutura das telas internas (doador e hemocentro): barra de topo, página,
+ * grade, caixas, selos, métricas e botões extras.
+ * Depende de tokens.css, tokens-app.css e components/ui.css.
+ * Pré-visualização de todas as telas: Codigo/frontend/preview/telas.html
+ */
+
+/* ---------- Barra de topo ---------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-linha);
+}
+
+.topo__interno {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--esp-4);
+  max-width: var(--largura-pagina);
+  min-height: var(--altura-topo);
+  margin-inline: auto;
+  padding-inline: var(--esp-4);
+}
+
+.topo__nav {
+  display: flex;
+  gap: var(--esp-8);
+}
+
+.topo__link {
+  position: relative;
+  padding-block: var(--esp-2);
+  font-size: var(--texto-md);
+  font-weight: 500;
+  color: var(--cor-tinta);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topo__link:hover {
+  color: var(--cor-sangue-escuro);
+}
+
+.topo__link[aria-current="page"] {
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+}
+
+.topo__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.125rem;
+  height: 2px;
+  margin-inline: auto;
+  width: 1.25rem;
+  border-radius: 2px;
+  background: var(--cor-sangue);
+}
+
+.topo__acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+/* Botão redondo só com ícone (sino) */
+.botao-icone {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cor-trilho);
+  color: var(--cor-tinta);
+  transition: background-color var(--dur-rapida) ease;
+}
+
+.botao-icone:hover {
+  background: var(--cor-sangue-selecao);
+}
+
+.botao-icone__ponto {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 2px solid var(--cor-trilho);
+  border-radius: 50%;
+  background: var(--cor-sangue);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--cor-sangue-selecao);
+  color: var(--cor-sangue-profundo);
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 52rem) {
+  .topo__interno {
+    grid-template-columns: 1fr auto;
+    padding-block: var(--esp-3);
+  }
+
+  .topo__nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: var(--esp-6);
+    overflow-x: auto;
+    padding-bottom: var(--esp-1);
+  }
+}
+
+/* ---------- Página ---------- */
+.pagina {
+  min-height: 100dvh;
+  background: var(--cor-fundo-app);
+}
+
+.pagina__conteudo {
+  display: grid;
+  gap: var(--esp-6);
+  max-width: var(--largura-pagina);
+  margin-inline: auto;
+  padding: var(--esp-8) var(--esp-4) 7rem; /* folga embaixo para o botão flutuante */
+}
+
+.pagina__conteudo--estreito {
+  max-width: 44rem;
+}
+
+.pagina__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.pagina__titulo {
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.pagina__subtitulo {
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+/* Duas colunas: conteúdo + lateral. Vira uma coluna abaixo de 960px */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--lateral, 21rem);
+  gap: var(--esp-6);
+  align-items: start;
+}
+
+.grade--lateral-larga {
+  --lateral: 28rem;
+}
+
+.grade__lateral {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+@media (max-width: 60rem) {
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Caixa (o cartão branco das telas) ---------- */
+.caixa {
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  box-shadow: var(--sombra-caixa);
+}
+
+.caixa--pad {
+  padding: var(--esp-6);
+}
+
+@media (min-width: 40rem) {
+  .caixa--pad {
+    padding: var(--esp-8);
+  }
+}
+
+.caixa__cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-4);
+}
+
+.caixa__titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.caixa__destaque {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+}
+
+/* Caixa com foto no topo: a foto vai até a borda */
+.caixa--foto {
+  overflow: hidden;
+}
+
+/* ---------- Foto / mapa (com ou sem imagem) ---------- */
+.midia {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.25), transparent 55%),
+    linear-gradient(160deg, #cfd9e3, #9fb2c6);
+}
+
+.midia--alta {
+  aspect-ratio: 2 / 1;
+}
+
+.midia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tipo sanguíneo e prioridade ficam sobre a foto, nos cantos de baixo */
+.midia__tipo {
+  position: absolute;
+  left: var(--esp-4);
+  bottom: var(--esp-4);
+}
+
+.midia__selo {
+  position: absolute;
+  right: var(--esp-4);
+  bottom: var(--esp-4);
+}
+
+.mapa {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--raio-lg);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(35deg, transparent 0 22px, rgb(255 255 255 / 0.7) 22px 25px),
+    repeating-linear-gradient(-50deg, transparent 0 34px, rgb(255 255 255 / 0.55) 34px 37px),
+    linear-gradient(160deg, #e8ebe4, #d7dfd2);
+}
+
+.mapa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Tipo sanguíneo ---------- */
+.tipo {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding-inline: var(--esp-2);
+  border-radius: var(--raio-md);
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: var(--texto-md);
+  line-height: 1;
+}
+
+.tipo--grande {
+  min-width: 3rem;
+  height: 3rem;
+  border-radius: var(--raio-lg);
+  font-size: 1.25rem;
+}
+
+/* Versão discreta, para tabelas e listas densas */
+.tipo--suave {
+  min-width: 2rem;
+  height: 1.75rem;
+  border-radius: var(--raio-sm);
+  background: var(--cor-sangue-claro);
+  color: var(--cor-sangue-escuro);
+  font-size: var(--texto-sm);
+}
+
+/* ---------- Selos (prioridade e status) ---------- */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--cor-linha);
+  border-radius: 999px;
+  background: var(--cor-fundo);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.selo--alta,
+.selo--inelegivel {
+  background: var(--cor-alta-fundo);
+  border-color: var(--cor-alta-borda);
+  color: var(--cor-alta);
+}
+
+.selo--media {
+  background: var(--cor-media-fundo);
+  border-color: var(--cor-media-borda);
+  color: var(--cor-media);
+}
+
+.selo--baixa,
+.selo--ativo {
+  background: var(--cor-baixa-fundo);
+  border-color: var(--cor-baixa-borda);
+  color: var(--cor-baixa);
+}
+
+.selo--expirado {
+  background: var(--cor-trilho);
+  border-color: var(--cor-linha);
+  color: var(--cor-tinta-suave);
+}
+
+/* ---------- Métricas (Distância / Prazo / Prioridade) ---------- */
+.metricas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4) var(--esp-8);
+}
+
+.metrica__rotulo {
+  display: block;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-suave);
+}
+
+.metrica__valor {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metrica__valor--critica {
+  color: var(--cor-sangue);
+}
+
+/* ---------- Botões extras (somam ao .botao de ui.css) ---------- */
+.botao.botao--compacto {
+  min-height: 2.5rem;
+  padding: 0 var(--esp-4);
+  border-radius: var(--raio-md);
+  font-size: var(--texto-sm);
+}
+
+.botao.botao--contorno {
+  min-height: 2.75rem;
+  background: var(--cor-fundo);
+  border-color: var(--cor-sangue);
+  color: var(--cor-sangue-escuro);
+}
+
+.botao.botao--contorno:hover:not(:disabled) {
+  background: var(--cor-sangue-claro);
+}
+
+/* Ação principal da tela, fixa no canto (Criar Campanha) */
+.botao.botao--flutuante {
+  position: fixed;
+  right: var(--esp-6);
+  bottom: var(--esp-6);
+  z-index: 5;
+  min-height: 3.25rem;
+  padding-inline: var(--esp-6);
+  border-radius: 999px;
+  box-shadow: var(--sombra-flutuante);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.acoes > * {
+  flex: 1 1 10rem;
+}
+
+.acoes--fim {
+  justify-content: flex-end;
+}
+
+.acoes--fim > * {
+  flex: 0 0 auto;
+}

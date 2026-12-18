@@ -1,0 +1,24 @@
+.campos-campanha {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+/* Início e término lado a lado a partir de 30rem; no celular, um embaixo do outro */
+.campos-campanha__par {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+@media (min-width: 30rem) {
+  .campos-campanha__par {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A nota explica a regra dos dois campos de data, por isso fica colada neles */
+.campos-campanha__nota {
+  margin-top: calc(var(--esp-5) * -1 + var(--esp-2));
+  font-size: var(--texto-xs);
+  line-height: 1.45;
+  color: var(--cor-tinta-suave);
+}

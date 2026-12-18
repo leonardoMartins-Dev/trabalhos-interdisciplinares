@@ -1,0 +1,354 @@
+.painel-hemocentro {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.painel-hemocentro__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding-block: var(--esp-6) var(--esp-12);
+}
+
+/* ---------- Cabeçalho ---------- */
+.painel-hemocentro__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.painel-hemocentro__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.painel-hemocentro__subtitulo {
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+.painel-hemocentro__cabecalho .botao {
+  text-decoration: none;
+}
+
+/* ---------- Resumo: dois por linha no celular, quatro a partir do tablet ---------- */
+.painel-hemocentro__resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-3);
+}
+
+.painel-hemocentro__numero {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-1);
+  min-width: 0;
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-lg);
+  background: var(--cor-fundo);
+}
+
+.painel-hemocentro__numero dt {
+  font-size: var(--texto-xs);
+  color: var(--cor-tinta-suave);
+}
+
+.painel-hemocentro__numero dd {
+  font-family: var(--fonte-display);
+  font-size: var(--texto-lg);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Cartão ainda sem número: uma barra neutra no lugar do texto */
+.painel-hemocentro__esqueleto {
+  width: 70%;
+  min-height: 1.5rem;
+  border-radius: var(--raio-sm);
+  background: var(--cor-trilho);
+}
+
+/* ---------- Cartões (funil e tabela) ---------- */
+.painel-hemocentro__cartao {
+  display: grid;
+  gap: var(--esp-5);
+  min-width: 0;
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+.painel-hemocentro__cartao h2 {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+}
+
+.painel-hemocentro__cartao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.painel-hemocentro__seletor {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.painel-hemocentro__seletor-campo {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.painel-hemocentro__vazio,
+.painel-hemocentro__carregando {
+  color: var(--cor-tinta-suave);
+}
+
+.painel-hemocentro__carregando {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  border: 1px dashed var(--cor-borda-campo);
+  border-radius: var(--raio-xl);
+  font-size: var(--texto-sm);
+}
+
+/* ---------- Funil ---------- */
+.painel-hemocentro__funil {
+  display: grid;
+  gap: var(--esp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.painel-hemocentro__etapa {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.painel-hemocentro__etapa-texto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-1) var(--esp-4);
+  font-size: var(--texto-sm);
+}
+
+.painel-hemocentro__etapa-nome {
+  font-weight: 600;
+}
+
+.painel-hemocentro__etapa-detalhe,
+.painel-hemocentro__etapa-porcentagem {
+  font-weight: 400;
+  color: var(--cor-tinta-suave);
+}
+
+.painel-hemocentro__etapa-valor {
+  margin-left: auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.painel-hemocentro__barra {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--cor-sangue-claro);
+  overflow: hidden;
+}
+
+.painel-hemocentro__barra-cheia {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cor-sangue);
+  transition: width var(--dur-media) var(--ease-saida);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painel-hemocentro__barra-cheia {
+    transition: none;
+  }
+}
+
+/* ---------- Atualização automática ---------- */
+.painel-hemocentro__atualizacao {
+  font-size: var(--texto-xs);
+  color: var(--cor-tinta-suave);
+}
+
+.painel-hemocentro__atualizacao-aviso {
+  color: var(--cor-erro);
+}
+
+.painel-hemocentro__atualizacao-botao {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  color: var(--cor-sangue-escuro);
+  text-decoration: underline;
+}
+
+.painel-hemocentro__atualizacao-botao:hover {
+  color: var(--cor-sangue-profundo);
+}
+
+/* ---------- Tabela das campanhas: cartões no celular, tabela a partir do tablet ---------- */
+.painel-hemocentro__tabela-caixa {
+  min-width: 0;
+}
+
+.painel-hemocentro__tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.painel-hemocentro__tabela thead {
+  display: none;
+}
+
+.painel-hemocentro__tabela tbody,
+.painel-hemocentro__tabela tr,
+.painel-hemocentro__tabela td {
+  display: block;
+}
+
+.painel-hemocentro__tabela tr {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-4) 0;
+  border-top: 1px solid var(--cor-linha);
+}
+
+/* A linha inteira abre os agendados (o clique é tratado em TabelaCampanhasPainel) */
+.painel-hemocentro__linha {
+  cursor: pointer;
+}
+
+.painel-hemocentro__tabela tbody tr:hover {
+  background: var(--cor-trilho);
+}
+
+.painel-hemocentro__tabela td {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* O rótulo da coluna vem do data-rotulo, já que o cabeçalho some no celular */
+.painel-hemocentro__tabela td::before {
+  content: attr(data-rotulo);
+  flex: none;
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  text-align: left;
+  color: var(--cor-tinta-suave);
+}
+
+.painel-hemocentro__campanha {
+  font-weight: 650;
+}
+
+.painel-hemocentro__link-campanha {
+  color: var(--cor-tinta);
+  text-decoration: none;
+}
+
+.painel-hemocentro__link-campanha:hover {
+  color: var(--cor-sangue-escuro);
+  text-decoration: underline;
+}
+
+.painel-hemocentro__tipos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--esp-1);
+}
+
+.painel-hemocentro__tipo {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--raio-sm);
+  background: var(--cor-sangue-claro);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  color: var(--cor-sangue-profundo);
+}
+
+.painel-hemocentro__numerico {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 30rem) {
+  .painel-hemocentro__cartao {
+    padding: var(--esp-6);
+  }
+}
+
+@media (min-width: 48rem) {
+  .painel-hemocentro__resumo {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .painel-hemocentro__tabela thead {
+    display: table-header-group;
+  }
+
+  .painel-hemocentro__tabela tbody {
+    display: table-row-group;
+  }
+
+  .painel-hemocentro__tabela tr {
+    display: table-row;
+    padding: 0;
+  }
+
+  .painel-hemocentro__tabela th {
+    padding: var(--esp-2) var(--esp-3);
+    background: var(--cor-trilho);
+    font-size: var(--texto-xs);
+    font-weight: 600;
+    text-align: left;
+    color: var(--cor-tinta-suave);
+  }
+
+  .painel-hemocentro__tabela th.painel-hemocentro__numerico,
+  .painel-hemocentro__tabela td.painel-hemocentro__numerico {
+    text-align: right;
+  }
+
+  .painel-hemocentro__tabela td {
+    display: table-cell;
+    padding: var(--esp-3);
+    border-bottom: 1px solid var(--cor-linha);
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .painel-hemocentro__tabela td::before {
+    content: none;
+  }
+
+  .painel-hemocentro__tipos {
+    justify-content: flex-start;
+  }
+}

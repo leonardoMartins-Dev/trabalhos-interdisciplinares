@@ -1,0 +1,12 @@
+/* Selo "Presença confirmada" na tabela de agendados do hemocentro (Gabriel Mota, Sprint 3).
+   Aparece embaixo do selo da situação quando o doador clicou em "Vou comparecer". */
+.selo-presenca {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  margin-top: var(--esp-1);
+  font-size: var(--texto-xs);
+  font-weight: 650;
+  color: var(--cor-sucesso);
+}

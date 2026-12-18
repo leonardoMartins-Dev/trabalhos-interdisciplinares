@@ -1,0 +1,213 @@
+[
+  {
+    "id": "condo_1779043175867",
+    "codigo_unico": "TTH-2026",
+    "nome": "Teste TI H.1",
+    "tipo": "Residencial",
+    "cnpj": null,
+    "num_torres": 1,
+    "total_unidades": 11,
+    "qr_code_url": "https://recygo.app/qr/TTH-2026",
+    "endereco": {
+      "cep": "11111-111",
+      "logradouro": "Teste TI H.1",
+      "numero": "11",
+      "complemento": "Teste TI H.1",
+      "bairro": "Teste TI H.1",
+      "cidade": "Teste TI H.1",
+      "uf": "MG"
+    },
+    "responsavel": {
+      "nome": "Teste TI H.1",
+      "cpf": "111.111.111-11",
+      "email": "teste@gmail.com",
+      "telefone": "(11) 11111-1111",
+      "cargo": "Síndico"
+    },
+    "pontos_coleta": [],
+    "coleta_config": {
+      "dias_semana": [],
+      "horario_inicio": "07:00",
+      "horario_fim": "09:00"
+    },
+    "materiais_aceitos": [
+      {
+        "nome": "Plástico",
+        "pts_por_kg": 50,
+        "ativo": true
+      },
+      {
+        "nome": "Papel / Papelão",
+        "pts_por_kg": 40,
+        "ativo": true
+      },
+      {
+        "nome": "Metal / Lata",
+        "pts_por_kg": 70,
+        "ativo": true
+      },
+      {
+        "nome": "Vidro",
+        "pts_por_kg": 35,
+        "ativo": false
+      },
+      {
+        "nome": "Eletrônicos",
+        "pts_por_kg": 120,
+        "ativo": false
+      }
+    ],
+    "criado_em": "2026-05-17T18:39:35.867Z"
+  },
+  {
+    "id": "condo_1779059689170",
+    "codigo_unico": "C1-2026",
+    "nome": "Condominio Teste",
+    "tipo": "Residencial",
+    "cnpj": null,
+    "num_torres": 2,
+    "total_unidades": 34,
+    "qr_code_url": "https://recygo.app/qr/C1-2026",
+    "endereco": {
+      "cep": "32015-210",
+      "logradouro": "rua",
+      "numero": "123",
+      "complemento": "bloco 1",
+      "bairro": "buritis",
+      "cidade": "belo horizonte",
+      "uf": "MG"
+    },
+    "responsavel": {
+      "nome": "Jose",
+      "cpf": "123.456.789-09",
+      "email": "jose@gmail.com",
+      "telefone": "(31) 99999-9999",
+      "cargo": "Síndico"
+    },
+    "pontos_coleta": [
+      {
+        "id": "pc_001",
+        "nome": "Terreo",
+        "capacidade_litros": 500,
+        "tipo_acesso": "Livre",
+        "ativo": true
+      }
+    ],
+    "coleta_config": {
+      "dias_semana": [
+        "Segunda",
+        "Terça",
+        "Quarta",
+        "Quinta",
+        "Sexta",
+        "Sábado",
+        "Domingo"
+      ],
+      "horario_inicio": "07:00",
+      "horario_fim": "09:00"
+    },
+    "materiais_aceitos": [
+      {
+        "nome": "Plástico",
+        "pts_por_kg": 50,
+        "ativo": true
+      },
+      {
+        "nome": "Papel / Papelão",
+        "pts_por_kg": 40,
+        "ativo": true
+      },
+      {
+        "nome": "Metal / Lata",
+        "pts_por_kg": 70,
+        "ativo": true
+      },
+      {
+        "nome": "Vidro",
+        "pts_por_kg": 35,
+        "ativo": true
+      },
+      {
+        "nome": "Eletrônicos",
+        "pts_por_kg": 120,
+        "ativo": true
+      }
+    ],
+    "criado_em": "2026-05-17T23:14:49.170Z"
+  },
+  {
+    "id": "condo_1780966858119",
+    "codigo_unico": "C-2026",
+    "nome": "casa",
+    "tipo": "Residencial",
+    "cnpj": null,
+    "num_torres": 1,
+    "total_unidades": 12,
+    "qr_code_url": "https://recygo.app/qr/C-2026",
+    "endereco": {
+      "cep": "30525-500",
+      "logradouro": "rua a",
+      "numero": "123",
+      "complemento": "bloco a",
+      "bairro": "teste",
+      "cidade": "belo horizonte",
+      "uf": "MG"
+    },
+    "responsavel": {
+      "nome": "jose",
+      "cpf": "999.999.999-99",
+      "email": "leo@gmial.com",
+      "telefone": "(21) 99999-9999",
+      "cargo": "Subsíndico"
+    },
+    "pontos_coleta": [
+      {
+        "id": "pc_001",
+        "nome": "terreo",
+        "capacidade_litros": 10,
+        "tipo_acesso": "Livre",
+        "ativo": true
+      }
+    ],
+    "coleta_config": {
+      "dias_semana": [
+        "Segunda",
+        "Terça",
+        "Quarta",
+        "Quinta",
+        "Sexta",
+        "Sábado"
+      ],
+      "horario_inicio": "07:00",
+      "horario_fim": "09:00"
+    },
+    "materiais_aceitos": [
+      {
+        "nome": "Plástico",
+        "pts_por_kg": 50,
+        "ativo": true
+      },
+      {
+        "nome": "Papel / Papelão",
+        "pts_por_kg": 40,
+        "ativo": true
+      },
+      {
+        "nome": "Metal / Lata",
+        "pts_por_kg": 70,
+        "ativo": true
+      },
+      {
+        "nome": "Vidro",
+        "pts_por_kg": 35,
+        "ativo": true
+      },
+      {
+        "nome": "Eletrônicos",
+        "pts_por_kg": 120,
+        "ativo": true
+      }
+    ],
+    "criado_em": "2026-06-09T01:00:58.127Z"
+  }
+]

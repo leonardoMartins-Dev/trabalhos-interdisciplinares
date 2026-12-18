@@ -1,0 +1,101 @@
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2) var(--esp-6);
+  padding: var(--esp-3) clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--cor-linha);
+  background: var(--cor-fundo);
+}
+
+.menu__marca {
+  flex: none;
+}
+
+.menu__navegacao {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: 0;
+  list-style: none;
+}
+
+.menu__item {
+  display: block;
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: 2px solid transparent;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-tinta-suave);
+  text-decoration: none;
+}
+
+a.menu__item:hover {
+  color: var(--cor-tinta);
+}
+
+/* Aba ativa: texto no vermelho escuro (7.4:1 no branco) e sublinhado de marca */
+.menu__item[aria-current="page"] {
+  border-bottom-color: var(--cor-sangue);
+  color: var(--cor-sangue-escuro);
+}
+
+.menu__item--em-breve {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.menu__usuario {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.menu__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--cor-trilho);
+  font-family: var(--fonte-display);
+  font-weight: 750;
+  color: var(--cor-tinta);
+}
+
+/* Celular: marca e usuário na primeira linha, links quebram sem rolagem lateral. */
+@media (max-width: 40rem) {
+  .menu__marca {
+    order: 1;
+  }
+
+  .menu__usuario {
+    order: 2;
+  }
+
+  .menu__navegacao {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .menu__lista {
+    justify-content: flex-start;
+    gap: var(--esp-1) var(--esp-3);
+  }
+
+  .menu__item {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--esp-1);
+    white-space: nowrap;
+  }
+}

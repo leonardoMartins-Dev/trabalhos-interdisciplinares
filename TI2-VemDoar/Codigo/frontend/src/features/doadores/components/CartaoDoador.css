@@ -1,0 +1,139 @@
+.cartao {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--esp-4);
+  width: min(100%, 21.5rem);
+  aspect-ratio: 1.586; /* proporção de cartão de crédito / carteirinha */
+  padding: 1.125rem 1.25rem 1rem;
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+  color: var(--cor-tinta);
+  box-shadow: var(--sombra-cartao);
+}
+
+.cartao__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--esp-3);
+  font-size: var(--texto-xs);
+}
+
+.cartao__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--fonte-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cartao__gota {
+  width: 1rem;
+  height: 1rem;
+  color: var(--cor-sangue);
+}
+
+.cartao__rotulo {
+  color: var(--cor-tinta-suave);
+  font-weight: 500;
+}
+
+.cartao__meio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  min-width: 0;
+}
+
+.cartao__nome {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--fonte-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.cartao__nome--vazio {
+  color: var(--cor-placeholder);
+  font-weight: 500;
+}
+
+/* Carimbo do tipo sanguíneo */
+.cartao__carimbo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: var(--raio-lg);
+  font-family: var(--fonte-display);
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  rotate: -6deg;
+}
+
+.cartao__fator {
+  font-size: 0.75em;
+  font-weight: 700;
+  margin-left: 0.02em;
+}
+
+.cartao__carimbo--vazio {
+  border: 2px dashed #d8cbc9;
+}
+
+.cartao__carimbo--definido {
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+  animation: carimbar var(--dur-media) var(--ease-saida);
+}
+
+.cartao__carimbo--desconhecido {
+  border: 2px solid var(--cor-sangue);
+  color: var(--cor-sangue);
+  animation: carimbar var(--dur-media) var(--ease-saida);
+}
+
+@keyframes carimbar {
+  from {
+    opacity: 0;
+    scale: 1.6;
+    rotate: -16deg;
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+.cartao__dados {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--esp-6);
+  padding-top: var(--esp-3);
+  border-top: 1px solid var(--cor-linha);
+}
+
+.cartao__dados dt {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--cor-tinta-suave);
+}
+
+.cartao__dados dd {
+  margin: 0;
+  font-size: var(--texto-sm);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

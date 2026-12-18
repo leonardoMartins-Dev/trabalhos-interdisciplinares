@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Dashboard — RecyGo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-icon active" title="Painel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+      </svg>
+    </div>
+    <div class="sidebar-icon" title="Registrar Reciclagem" onclick="window.location.href='/modulos/Materiais/index.html'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/>
+      </svg>
+    </div>
+    <div class="sidebar-icon" title="Ranking" onclick="window.location.href='/modulos/Ranking/ranking.html'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 20 18 10"/><polyline points="12 20 12 4"/><polyline points="6 20 6 14"/>
+      </svg>
+    </div>
+    <div class="sidebar-icon" title="Sair" id="btnLogout" style="margin-top:auto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="top-bar">
+      <div class="greeting">
+        <span class="greeting-sub" id="greetingSub">Olá 🌿</span>
+        <span class="greeting-title">Meu Painel</span>
+      </div>
+      <div class="avatar-badge" id="avatarBadge">--</div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-left">
+        <div class="profile-avatar" id="profileAvatar">--</div>
+        <div class="profile-info">
+          <div class="profile-name" id="profileNome">Carregando...</div>
+          <div class="profile-meta" id="profileApto">—</div>
+        </div>
+      </div>
+      <div class="points-badge">
+        <span class="points-val" id="pontosVal">—</span>
+        <span class="points-lbl">PONTOS</span>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card green">
+        <div class="stat-label">ESTE MÊS</div>
+        <div class="stat-value mono" id="statKgMes">— <span class="stat-unit">kg</span></div>
+        <div class="stat-sub">reciclado</div>
+      </div>
+      <div class="stat-card white">
+        <div class="stat-label">RANKING</div>
+        <div class="stat-value mono" id="statRanking">#—</div>
+        <div class="stat-sub">no condomínio</div>
+      </div>
+      <div class="stat-card white">
+        <div class="stat-label">CO₂ EVITADO</div>
+        <div class="stat-value mono" id="statCo2">— <span class="stat-unit">kg</span></div>
+        <div class="stat-sub">equivalente</div>
+      </div>
+      <div class="stat-card white">
+        <div class="stat-label">SEQUÊNCIA</div>
+        <div class="stat-value mono" id="statStreak">—</div>
+        <div class="stat-sub">dias ativos</div>
+      </div>
+    </div>
+
+    <div class="section-card half">
+      <div class="section-heading">Reciclagem por tipo</div>
+      <div class="bar-list" id="barList"></div>
+    </div>
+
+    <div class="section-card half">
+      <div class="section-heading">Atividade recente</div>
+      <div class="activity-list" id="activityList"></div>
+    </div>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

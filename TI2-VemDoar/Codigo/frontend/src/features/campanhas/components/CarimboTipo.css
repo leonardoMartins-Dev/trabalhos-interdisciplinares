@@ -1,0 +1,90 @@
+.carimbo-tipo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--esp-2);
+}
+
+.carimbo-tipo__selo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: var(--raio-lg);
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+  font-family: var(--fonte-display);
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  rotate: -6deg; /* o único elemento inclinado do sistema (DESIGN.md) */
+}
+
+.carimbo-tipo__selo--todos {
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+}
+
+.carimbo-tipo__fator {
+  margin-left: 0.02em;
+  font-size: 0.75em;
+  font-weight: 700;
+}
+
+.carimbo-tipo__extras {
+  padding-bottom: 0.25rem;
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  color: var(--cor-tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pequeno: acompanha o nome da campanha em linhas de texto (Meus agendamentos) */
+.carimbo-tipo--sm .carimbo-tipo__selo {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--raio-md);
+  font-size: 1rem;
+}
+
+.carimbo-tipo--sm .carimbo-tipo__selo--todos {
+  font-size: 0.6875rem;
+}
+
+.carimbo-tipo--sm .carimbo-tipo__extras {
+  padding-bottom: 0;
+  font-size: var(--texto-xs);
+}
+
+.carimbo-tipo--lg .carimbo-tipo__selo {
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: var(--raio-xl);
+  font-size: 2.375rem;
+}
+
+.carimbo-tipo--lg .carimbo-tipo__selo--todos {
+  font-size: 1.25rem;
+}
+
+.carimbo-tipo--lg .carimbo-tipo__extras {
+  font-size: var(--texto-md);
+}
+
+/* Único movimento da tela de detalhes: o carimbo bate uma vez ao abrir */
+.carimbo-tipo__selo--animado {
+  animation: carimbo-bater var(--dur-media) var(--ease-saida);
+}
+
+@keyframes carimbo-bater {
+  from {
+    opacity: 0;
+    scale: 1.6;
+    rotate: -16deg;
+  }
+  55% {
+    opacity: 1;
+  }
+}

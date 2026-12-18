@@ -1,0 +1,204 @@
+.detalhe {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.detalhe__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding-block: var(--esp-6) var(--esp-12);
+}
+
+.detalhe__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  justify-self: start;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+  text-decoration: none;
+}
+
+.detalhe__voltar:hover {
+  color: var(--cor-sangue-profundo);
+  text-decoration: underline;
+}
+
+.detalhe__estado {
+  padding: var(--esp-8) 0;
+  color: var(--cor-tinta-suave);
+}
+
+.detalhe__vazio {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-8) var(--esp-6);
+  border: 1px dashed var(--cor-borda-campo);
+  border-radius: var(--raio-xl);
+  color: var(--cor-tinta-suave);
+}
+
+.detalhe__vazio-titulo {
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--cor-tinta);
+}
+
+.detalhe__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-6);
+}
+
+.detalhe__cartao,
+.detalhe__painel {
+  overflow: hidden;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+/* Faixa neutra com o carimbo (no lugar da foto do hemocentro, que não existe nos dados) */
+.detalhe__faixa {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-8) var(--esp-6) var(--esp-6);
+  background: var(--cor-trilho);
+}
+
+.detalhe__corpo {
+  display: grid;
+  gap: var(--esp-5);
+  padding: var(--esp-6);
+}
+
+.detalhe__titulo {
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.detalhe__hemocentro {
+  margin-top: var(--esp-1);
+  font-weight: 600;
+  color: var(--cor-tinta-suave);
+}
+
+.detalhe__descricao {
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.detalhe__indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4) var(--esp-10);
+  padding-block: var(--esp-4);
+  border-block: 1px solid var(--cor-linha);
+}
+
+.detalhe__indicadores dt {
+  font-size: var(--texto-xs);
+  color: var(--cor-tinta-suave);
+}
+
+.detalhe__indicadores dd {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.detalhe__prioridade {
+  color: var(--cor-sangue-escuro);
+}
+
+.detalhe__periodo {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.detalhe__acoes {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.detalhe__painel {
+  display: grid;
+  gap: var(--esp-4);
+  padding: var(--esp-5);
+}
+
+.detalhe__painel-titulo {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.detalhe__endereco {
+  display: grid;
+  gap: var(--esp-1);
+  font-size: var(--texto-sm);
+  font-style: normal;
+  color: var(--cor-tinta-suave);
+}
+
+/* "Agendar doação", "Gerenciar agendamentos" e "Como chegar" são <a> com as classes do Botao,
+   que só tem estilo de <button> */
+.detalhe__acoes .botao,
+.detalhe__lateral > .botao,
+.detalhe__painel .botao {
+  text-decoration: none;
+}
+
+@media (min-width: 40rem) {
+  .detalhe__acoes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .detalhe__grade {
+    grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+  }
+}
+
+/* Coluna da direita: agendados (só o hemocentro dono) + localização */
+.detalhe__lateral {
+  display: grid;
+  gap: var(--esp-6);
+  min-width: 0;
+}
+
+/* Excluir fica longe dos botões principais e só ganha a cor de erro no hover/foco:
+   apagar não pode ser a ação mais chamativa da tela (a confirmação vem no diálogo) */
+.detalhe__excluir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 var(--esp-1);
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: none;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-tinta-suave);
+}
+
+.detalhe__excluir:hover,
+.detalhe__excluir:focus-visible {
+  color: var(--cor-erro);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

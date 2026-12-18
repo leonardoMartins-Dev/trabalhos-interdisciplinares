@@ -1,0 +1,257 @@
+.perfil-pagina {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.perfil-pagina__conteudo {
+  display: grid;
+  gap: var(--esp-6);
+  width: min(100% - 2rem, 64rem);
+  margin: 0 auto;
+  padding-block: var(--esp-8) var(--esp-12);
+}
+
+.perfil-pagina__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  width: fit-content;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+  text-decoration: none;
+}
+
+.perfil-pagina__voltar:hover {
+  color: var(--cor-sangue-profundo);
+  text-decoration: underline;
+}
+
+.perfil-pagina__titulo {
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.perfil-pagina__subtitulo,
+.perfil-pagina__carregando {
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+.perfil-pagina__grade {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  gap: var(--esp-6);
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  .perfil-pagina__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Resumo ---------- */
+.perfil-resumo,
+.perfil-form {
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+}
+
+.perfil-resumo {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-8) var(--esp-6);
+  text-align: center;
+}
+
+.perfil-resumo__avatar {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: var(--cor-sangue-selecao);
+  color: var(--cor-sangue-profundo);
+  font-family: var(--fonte-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+}
+
+.perfil-resumo__nome {
+  margin-top: var(--esp-3);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.perfil-resumo__desde {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.perfil-resumo__dados {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--esp-3);
+  width: 100%;
+  margin-top: var(--esp-4);
+}
+
+.perfil-resumo__dados dt {
+  font-size: var(--texto-xs);
+  color: var(--cor-tinta-suave);
+}
+
+.perfil-resumo__dados dd {
+  font-weight: 700;
+}
+
+/* ---------- Formulário ---------- */
+.perfil-form {
+  display: grid;
+  gap: var(--esp-5);
+  padding: var(--esp-6);
+}
+
+@media (min-width: 40rem) {
+  .perfil-form {
+    padding: var(--esp-8);
+  }
+}
+
+.perfil-form__secao {
+  font-size: 1.375rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.perfil-form__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-5);
+}
+
+@media (max-width: 40rem) {
+  .perfil-form__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.perfil-form__rodape {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--cor-linha);
+}
+
+/* ---------- Peso: duas opções como botões de rádio ---------- */
+.perfil-peso {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.perfil-peso > legend {
+  padding: 0;
+  margin-bottom: 0.375rem;
+}
+
+.perfil-peso__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.perfil-peso__opcao {
+  position: relative;
+  display: block;
+}
+
+.perfil-peso__radio {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.perfil-peso__face {
+  display: flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0 var(--esp-5);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-md);
+  background: var(--cor-fundo);
+  font-weight: 600;
+}
+
+.perfil-peso__radio:checked + .perfil-peso__face {
+  border-color: var(--cor-sangue);
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+.perfil-peso__radio:focus-visible + .perfil-peso__face {
+  outline: 3px solid var(--cor-sangue-escuro);
+  outline-offset: 2px;
+}
+
+/* ---------- Tipo sanguíneo já definido ---------- */
+.perfil-tipo {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.perfil-tipo__valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.perfil-tipo__valor strong {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.5rem;
+  min-height: 2.875rem;
+  padding: 0 var(--esp-3);
+  border-radius: var(--raio-md);
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+  font-size: var(--texto-md);
+}
+
+/* ---------- Dados da conta (só leitura) ---------- */
+.perfil-conta {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-4);
+  border-radius: var(--raio-lg);
+  background: var(--cor-trilho);
+}
+
+.perfil-conta > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  font-size: var(--texto-sm);
+}
+
+.perfil-conta dt {
+  color: var(--cor-tinta-suave);
+}
+
+.perfil-conta dd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

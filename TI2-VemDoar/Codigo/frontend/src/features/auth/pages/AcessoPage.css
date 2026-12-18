@@ -1,0 +1,219 @@
+/* Tela de acesso: painel vermelho (marca) + coluna do formulário */
+.acesso {
+  display: grid;
+  grid-template-columns: minmax(24rem, 42fr) 58fr;
+  min-height: 100dvh;
+}
+
+/* ---------- Painel vermelho ---------- */
+.acesso__painel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-8);
+  height: 100dvh;
+  padding: var(--esp-10) clamp(2rem, 4.5vw, 4.5rem);
+  overflow: hidden;
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+/* As duas margens automáticas centralizam mensagem + cartão entre o logo e o rodapé */
+.acesso__mensagem {
+  display: grid;
+  gap: var(--esp-5);
+  margin-top: auto;
+}
+
+.acesso__manchete {
+  max-width: 11.5ch;
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.acesso__apoio {
+  max-width: 36ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--cor-sobre-sangue-suave);
+}
+
+.acesso__cartao {
+  margin-left: 0.25rem;
+  rotate: -3deg;
+  transform-origin: left center;
+  animation: cartao-entrar 700ms var(--ease-saida) 80ms both;
+}
+
+@keyframes cartao-entrar {
+  from {
+    translate: 0 28px;
+    rotate: -9deg;
+  }
+}
+
+.acesso__rodape {
+  margin-top: auto;
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  color: var(--cor-sobre-sangue-suave);
+}
+
+/* ---------- Coluna do formulário ---------- */
+.acesso__conteudo {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: var(--esp-10) var(--esp-6);
+}
+
+.acesso__coluna {
+  display: grid;
+  gap: var(--esp-6);
+  width: min(100%, 30rem);
+}
+
+.acesso__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  justify-self: start;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+  text-decoration: none;
+}
+
+.acesso__voltar:hover {
+  color: var(--cor-sangue-profundo);
+  text-decoration: underline;
+}
+
+.seletor-perfil {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.seletor-perfil__rotulo {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-tinta-suave);
+}
+
+.abas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: var(--raio-lg);
+  background: var(--cor-trilho);
+}
+
+.abas__aba {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border-radius: var(--raio-md);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-tinta-suave);
+  text-decoration: none;
+  transition:
+    color var(--dur-rapida) ease,
+    background-color var(--dur-rapida) ease;
+}
+
+.abas__aba:hover {
+  color: var(--cor-tinta);
+}
+
+.abas__aba[aria-current="page"] {
+  background: var(--cor-fundo);
+  color: var(--cor-sangue);
+  box-shadow: var(--sombra-aba);
+}
+
+.acesso__cabecalho {
+  display: grid;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+}
+
+.acesso__titulo {
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.acesso__subtitulo {
+  color: var(--cor-tinta-suave);
+}
+
+.acesso__troca {
+  text-align: center;
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.acesso__troca a {
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+}
+
+.acesso__troca a:hover {
+  color: var(--cor-sangue-profundo);
+}
+
+/* ---------- Telas baixas (notebook 1366×768) ---------- */
+@media (min-width: 60.0625rem) and (max-height: 50rem) {
+  .acesso__painel {
+    gap: var(--esp-6);
+    padding-block: var(--esp-8);
+  }
+
+  .acesso__manchete {
+    font-size: clamp(2.25rem, 1rem + 2.2vw, 3rem);
+  }
+
+  .acesso--cadastro .acesso__apoio {
+    display: none;
+  }
+}
+
+/* ---------- Celular e tablet: painel vira uma faixa no topo ---------- */
+@media (max-width: 60rem) {
+  .acesso {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .acesso__painel {
+    position: static;
+    height: auto;
+    gap: var(--esp-5);
+    padding: var(--esp-5) var(--esp-4) var(--esp-6);
+  }
+
+  .acesso__mensagem {
+    margin-top: 0;
+  }
+
+  .acesso__manchete {
+    max-width: 16ch;
+    font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+  }
+
+  .acesso__apoio,
+  .acesso__cartao,
+  .acesso__rodape {
+    display: none;
+  }
+
+  .acesso__conteudo {
+    align-items: start;
+    padding: var(--esp-6) var(--esp-4) var(--esp-12);
+  }
+}

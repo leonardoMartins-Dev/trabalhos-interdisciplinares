@@ -1,0 +1,41 @@
+# Blueprint do Render: sobe o RESTHeart do VemDoar ligado ao MongoDB Atlas.
+# No Render: New → Blueprint → escolha este repositório. Como o arquivo fica na pasta TI2-VemDoar,
+# informe TI2-VemDoar/render.yaml no campo "Blueprint Path" (sem isso o Render procura na raiz).
+#
+# O banco NÃO fica no Render: crie um cluster M0 (grátis) no MongoDB Atlas, de preferência na
+# região AWS N. Virginia (us-east-1), perto do servidor abaixo.
+#
+# Ao criar o Blueprint, o Render pede o valor de RHO (ele não fica no repositório, porque leva a
+# senha do Atlas e a chave dos tokens). Cole tudo abaixo numa linha só, trocando os dois valores
+# em MAIÚSCULAS. É a mesma configuração do Codigo/restheart/docker-compose.yml, só com o Atlas:
+#
+#   /mclient/connection-string->"mongodb+srv://USUARIO:SENHA@CLUSTER.mongodb.net/";
+#   /http-listener/host->"0.0.0.0";
+#   /jwtConfigProvider/key->"CHAVE-LONGA-E-ALEATORIA";
+#   /jwtConfigProvider/account-properties-claims->["perfilId"];
+#   /jwtTokenManager/ttl->60;
+#   /jwtIssuer/ttl->60;
+#   /bruteForceAttackGuard/enabled->true;
+#   /bruteForceAttackGuard/max-failed-attempts->5
+#
+# Depois que subir: rode o script de configuração apontando para o endereço do Render e troque a
+# senha do admin (passo a passo no README da pasta Codigo/restheart).
+#
+# Plano free: o serviço dorme depois de 15 minutos sem uso e o primeiro acesso leva cerca de 50 s.
+
+services:
+  - type: web
+    name: vemdoar-api
+    runtime: image
+    image:
+      url: docker.io/softinstigate/restheart:9.13.1
+    plan: free
+    region: virginia
+    healthCheckPath: /ping
+    envVars:
+      # Porta em que o RESTHeart escuta dentro do contêiner
+      - key: PORT
+        value: "8080"
+      # Configuração do RESTHeart (veja o comentário no topo). sync: false = o Render pergunta o valor
+      - key: RHO
+        sync: false

@@ -1,0 +1,90 @@
+.cartao-campanha {
+  position: relative; /* âncora da área de clique esticada do título */
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+  transition: border-color var(--dur-rapida) ease;
+}
+
+.cartao-campanha:hover,
+.cartao-campanha--destacada {
+  border-color: var(--cor-borda-campo);
+}
+
+/* O carimbo fica em uma faixa neutra (não temos foto do hemocentro: não inventamos uma) */
+.cartao-campanha__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-5) var(--esp-6);
+  background: var(--cor-trilho);
+}
+
+.cartao-campanha__corpo {
+  display: grid;
+  gap: var(--esp-1);
+  padding: var(--esp-5) var(--esp-6) var(--esp-6);
+}
+
+.cartao-campanha__titulo {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cartao-campanha__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Estica o link para o card inteiro */
+.cartao-campanha__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cartao-campanha__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.cartao-campanha__link:focus-visible {
+  outline: none;
+}
+
+.cartao-campanha:has(.cartao-campanha__link:focus-visible) {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 2px;
+}
+
+.cartao-campanha__local {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.cartao-campanha__dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1) var(--esp-8);
+  margin-top: var(--esp-3);
+}
+
+.cartao-campanha__dados dt {
+  font-size: var(--texto-xs);
+  color: var(--cor-tinta-suave);
+}
+
+.cartao-campanha__dados dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Campanha encerrada (só aparece para o hemocentro): fica discreta, mas legível */
+.cartao-campanha--encerrada .carimbo-tipo__selo {
+  background: var(--cor-tinta-suave);
+}

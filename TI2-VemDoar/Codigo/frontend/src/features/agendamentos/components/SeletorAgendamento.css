@@ -1,0 +1,88 @@
+.seletor-agendamento {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.seletor-agendamento__legenda {
+  margin-bottom: var(--esp-3);
+  font-weight: 700;
+}
+
+.seletor-agendamento__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.seletor-agendamento__opcoes--dias {
+  gap: var(--esp-3);
+}
+
+.seletor-agendamento__opcao {
+  position: relative;
+  display: block;
+  min-width: 5.25rem;
+  cursor: pointer;
+}
+
+.seletor-agendamento__opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.seletor-agendamento__face {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  min-height: 2.75rem;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-md);
+  background: var(--cor-fundo);
+  font-size: var(--texto-sm);
+  pointer-events: none;
+}
+
+.seletor-agendamento__opcoes--dias .seletor-agendamento__face {
+  min-width: 4.5rem;
+  min-height: 4.25rem;
+}
+
+.seletor-agendamento__face strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.seletor-agendamento__face small {
+  font-size: var(--texto-xs);
+}
+
+.seletor-agendamento__opcao:hover .seletor-agendamento__face {
+  background: var(--cor-trilho);
+}
+
+.seletor-agendamento__opcao input:checked + .seletor-agendamento__face {
+  border-color: var(--cor-sangue);
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+}
+
+.seletor-agendamento__opcao input:focus-visible + .seletor-agendamento__face {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 2px;
+}
+
+.seletor-agendamento__opcao--indisponivel .seletor-agendamento__face {
+  background: var(--cor-trilho);
+  color: var(--cor-tinta-suave);
+  text-decoration: line-through;
+}
+
+.seletor-agendamento__opcao--indisponivel input {
+  cursor: not-allowed;
+}

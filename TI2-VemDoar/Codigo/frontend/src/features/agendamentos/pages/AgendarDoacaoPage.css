@@ -1,0 +1,175 @@
+.agendar-doacao {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.agendar-doacao__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding-block: var(--esp-6) var(--esp-12);
+}
+
+.agendar-doacao__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  width: fit-content;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+  text-decoration: none;
+}
+
+.agendar-doacao__voltar:hover {
+  color: var(--cor-sangue-profundo);
+  text-decoration: underline;
+}
+
+.agendar-doacao__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.agendar-doacao__subtitulo {
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+.agendar-doacao__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-6);
+}
+
+.agendar-doacao__cartao,
+.agendar-doacao__antes {
+  display: grid;
+  gap: var(--esp-5);
+  min-width: 0;
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+/* No celular o selo desce para baixo do texto: em três colunas o título ficava espremido */
+.agendar-doacao__resumo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--esp-2) var(--esp-4);
+  padding: var(--esp-4);
+  border-radius: var(--raio-lg);
+  background: var(--cor-trilho);
+}
+
+.agendar-doacao__resumo .selo-prioridade {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.agendar-doacao__resumo h2,
+.agendar-doacao__antes h2 {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+}
+
+.agendar-doacao__resumo p,
+.agendar-doacao__antes p,
+.agendar-doacao__nota {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-sm);
+}
+
+.agendar-doacao__nota {
+  margin-top: calc(-1 * var(--esp-3));
+}
+
+.agendar-doacao__acoes {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--esp-3);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--cor-linha);
+}
+
+.agendar-doacao__antes .botao {
+  text-decoration: none;
+}
+
+.agendar-doacao__antes ul {
+  display: grid;
+  gap: var(--esp-3);
+  padding-left: 1.25rem;
+}
+
+.confirmar-agendamento__resumo,
+.confirmar-agendamento__dados {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+/* Rótulo à esquerda e valor à direita; o que não couber desce inteiro para a linha de baixo */
+.confirmar-agendamento__resumo div,
+.confirmar-agendamento__dados div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--esp-4);
+}
+
+.confirmar-agendamento__resumo dt,
+.confirmar-agendamento__dados dt {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-sm);
+}
+
+.confirmar-agendamento__resumo dd,
+.confirmar-agendamento__dados dd {
+  max-width: 100%;
+  margin-left: auto;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.confirmar-agendamento__perfil {
+  display: inline-block;
+  margin-top: var(--esp-4);
+  color: var(--cor-sangue-escuro);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media (min-width: 30rem) {
+  .agendar-doacao__cartao,
+  .agendar-doacao__antes {
+    padding: var(--esp-6);
+  }
+
+  .agendar-doacao__resumo {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .agendar-doacao__resumo .selo-prioridade {
+    grid-column: auto;
+    justify-self: end;
+  }
+
+  .agendar-doacao__acoes {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 48rem) {
+  .agendar-doacao__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.38fr);
+  }
+}
+

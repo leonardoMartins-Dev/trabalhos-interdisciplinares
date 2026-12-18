@@ -1,0 +1,36 @@
+.proxima-doacao {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-5);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+  box-shadow: var(--sombra-aba);
+}
+
+.proxima-doacao h2 {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.proxima-doacao__quando {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  font-weight: 750;
+}
+
+.proxima-doacao__data,
+.proxima-doacao__nivel,
+.proxima-doacao__indisponivel {
+  font-size: var(--texto-sm);
+}
+
+.proxima-doacao__data,
+.proxima-doacao__indisponivel {
+  color: var(--cor-tinta-suave);
+}
+
+.proxima-doacao__nivel {
+  padding-top: var(--esp-2);
+  border-top: 1px solid var(--cor-linha);
+}

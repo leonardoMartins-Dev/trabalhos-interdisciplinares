@@ -1,0 +1,39 @@
+.cadastro-hemocentro {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.cadastro-hemocentro__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-5) var(--esp-4);
+}
+
+.cadastro-hemocentro__inteiro {
+  grid-column: 1 / -1;
+}
+
+.cadastro-hemocentro__regra {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color var(--dur-rapida) ease;
+}
+
+.cadastro-hemocentro__regra--ok {
+  color: var(--cor-sucesso);
+}
+
+.cadastro-hemocentro__termos {
+  margin-top: calc(var(--esp-2) * -1);
+  font-size: var(--texto-xs);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cor-tinta-suave);
+}
+
+@media (max-width: 23rem) {
+  .cadastro-hemocentro__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

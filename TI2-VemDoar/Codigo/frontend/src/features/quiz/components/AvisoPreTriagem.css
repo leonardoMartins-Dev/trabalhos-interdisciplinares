@@ -1,0 +1,17 @@
+.aviso-pre-triagem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  padding: var(--esp-4) var(--esp-5);
+  border: 1px solid var(--cor-sangue-selecao);
+  border-radius: var(--raio-lg);
+  background: var(--cor-sangue-claro);
+  font-size: var(--texto-sm);
+  line-height: 1.45;
+  color: var(--cor-sangue-profundo);
+}
+
+.aviso-pre-triagem__icone {
+  flex: none;
+  margin-top: 0.1em;
+}

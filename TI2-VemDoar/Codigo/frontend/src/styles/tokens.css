@@ -1,0 +1,71 @@
+/*
+ * Tokens de design do VemDoar: cores, fontes, espaços e movimento.
+ * Use sempre as variáveis (var(--cor-sangue)) em vez de repetir os valores,
+ * assim a identidade fica igual em todas as telas da equipe.
+ * Detalhes e regras de uso: Codigo/frontend/DESIGN.md
+ */
+:root {
+  /* Cor de marca: vermelho-sangue. Texto branco sobre ela passa no contraste AA (5.5:1). */
+  --cor-sangue: #c4302b;
+  --cor-sangue-escuro: #a32520;
+  --cor-sangue-profundo: #7a1a16;
+  --cor-sangue-claro: #fbedeb;
+  --cor-sangue-selecao: #f6cfca;
+  --cor-sobre-sangue: #ffffff;
+  --cor-sobre-sangue-suave: #fbe4e1;
+
+  /* Neutros puxados para o vermelho (nunca cinza puro) */
+  --cor-tinta: #241918;
+  --cor-tinta-suave: #6b5c59;
+  --cor-placeholder: #7a6b68;
+  --cor-borda-campo: #8a7976;
+  --cor-linha: #e9dfdd;
+  --cor-trilho: #f5efee;
+  --cor-fundo: #ffffff;
+
+  /* Estados */
+  --cor-erro: #b42318;
+  --cor-erro-escuro: #8f1c13; /* hover do botão de perigo ("Excluir") */
+  --cor-erro-fundo: #fff6f5;
+  --cor-sucesso: #1d6b45;
+  --cor-sucesso-fundo: #e8f3ec;
+
+  /* Tipografia: Schibsted Grotesk nos títulos, Figtree no resto */
+  --fonte-display: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, sans-serif;
+  --fonte-texto: "Figtree Variable", "Figtree", system-ui, sans-serif;
+
+  --texto-xs: 0.8125rem;
+  --texto-sm: 0.875rem;
+  --texto-md: 1rem;
+  --texto-lg: 1.125rem;
+  --titulo-sm: 1.375rem;
+  --titulo-md: 1.875rem;
+  --titulo-xl: clamp(2.5rem, 1.1rem + 2.9vw, 3.875rem);
+
+  /* Espaços (múltiplos de 4px) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.25rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-10: 2.5rem;
+  --esp-12: 3rem;
+
+  /* Formas */
+  --raio-sm: 8px;
+  --raio-md: 10px;
+  --raio-lg: 14px;
+  --raio-xl: 18px;
+  --altura-campo: 3rem;
+
+  --sombra-aba: 0 1px 2px rgb(36 25 24 / 0.12), 0 2px 8px rgb(36 25 24 / 0.06);
+  --sombra-cartao: 0 28px 48px -20px rgb(58 8 6 / 0.55), 0 4px 10px -2px rgb(58 8 6 / 0.3);
+  --sombra-dialogo: 0 24px 64px -12px rgb(36 25 24 / 0.35);
+
+  /* Movimento */
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-rapida: 140ms;
+  --dur-media: 320ms;
+}

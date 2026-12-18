@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pré-visualização das telas · VemDoar</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="./preview.js"></script>
+    <style>
+      /* Só da pré-visualização: mostra uma tela por vez (a do #hash) */
+      .tela { display: none; }
+      .tela:target,
+      body:not(:has(.tela:target)) #doador-inicio { display: block; }
+      .i { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+      .prev { position: fixed; left: 1rem; bottom: 1rem; z-index: 50; max-width: 16rem; padding: .5rem .75rem; border: 1px solid var(--cor-linha); border-radius: 12px; background: #fff; box-shadow: var(--sombra-caixa); font-size: .8125rem; }
+      .prev summary { font-weight: 700; cursor: pointer; }
+      .prev a { display: block; padding: .2rem 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Ícones (mesmo traço do Icone.jsx) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-gota" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6c-.33 0-.64.16-.83.43C9.33 5.68 5.6 10.7 5.6 14.6a6.4 6.4 0 0 0 12.8 0c0-3.9-3.73-8.92-5.57-11.57A1 1 0 0 0 12 2.6Z"/></symbol>
+      <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+      <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+      <symbol id="i-ajuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+      <symbol id="i-compartilhar" viewBox="0 0 24 24"><path d="M12 15V3M17 8l-5-5-5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></symbol>
+    </svg>
+
+    <details class="prev">
+      <summary>Telas (pré-visualização)</summary>
+      <a href="#doador-inicio">Doador · Início</a>
+      <a href="#campanhas">Doador · Campanhas</a>
+      <a href="#detalhe">Doador · Detalhe da campanha</a>
+      <a href="#modal">Doador · Modal de agendamento</a>
+      <a href="#quiz">Quiz · Lista</a>
+      <a href="#pergunta">Quiz · Pergunta</a>
+      <a href="#resultado">Quiz · Resultado</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#hemocentro-inicio">Hemocentro · Painel</a>
+      <a href="#hemocentro-detalhe">Hemocentro · Detalhe</a>
+      <a href="#criar">Hemocentro · Criar campanha</a>
+      <a href="#notificacoes">Notificações</a>
+    </details>
+
+    <!-- ================= DOADOR · INÍCIO ================= -->
+    <div class="tela pagina" id="doador-inicio">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio" aria-current="page">Início</a><a class="topo__link" href="#campanhas">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">C</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="grade">
+          <div style="display:grid;gap:var(--esp-6)">
+            <article class="caixa caixa--foto">
+              <div class="midia"><span class="midia__tipo tipo tipo--grande">O-</span><span class="midia__selo selo selo--alta">Alta</span></div>
+              <div class="campanha__corpo">
+                <h1 class="campanha__titulo">Estoques se esgotando no Hemocentro…</h1>
+                <p class="campanha__texto">O Hemocentro do Estado está com falta crítica de sangue O-. Este tipo é essencial para emergências pois é doador universal. Doe agora e ajude a salvar vidas.</p>
+                <dl class="metricas"><div class="metrica"><dt class="metrica__rotulo">Distância</dt><dd class="metrica__valor">3,2 Km</dd></div><div class="metrica"><dt class="metrica__rotulo">Prazo</dt><dd class="metrica__valor">48 Horas</dd></div><div class="metrica"><dt class="metrica__rotulo">Hospital</dt><dd class="metrica__valor">Hemoce</dd></div></dl>
+                <div class="acoes"><button class="botao botao--primario botao--compacto" style="flex:0 0 auto">Tenho Interesse</button></div>
+              </div>
+            </article>
+            <section aria-labelledby="outras">
+              <div class="caixa__cabecalho"><h2 class="secao__titulo" id="outras" style="margin:0">Outras campanhas</h2><a class="botao botao--link" href="#campanhas">Ver mais campanhas</a></div>
+              <ul class="lista-linhas">
+                <li class="caixa linha-campanha"><span class="tipo tipo--grande">A+</span><span class="linha-campanha__nome">Campanha Hospital Central</span><span class="linha-campanha__distancia">3,2 Km</span><span class="selo selo--media">Média</span></li>
+                <li class="caixa linha-campanha"><span class="tipo tipo--grande">B+</span><span class="linha-campanha__nome">Doação emergencial Santa Casa</span><span class="linha-campanha__distancia">5,1 Km</span><span class="selo selo--alta">Alta</span></li>
+                <li class="caixa linha-campanha"><span class="tipo tipo--grande">A-</span><span class="linha-campanha__nome">Mobilização universitária</span><span class="linha-campanha__distancia">1,8 Km</span><span class="selo selo--baixa">Baixa</span></li>
+                <li class="caixa linha-campanha"><span class="tipo tipo--grande">O+</span><span class="linha-campanha__nome">Reposição mensal Hemocentro</span><span class="linha-campanha__distancia">7,4 Km</span><span class="selo selo--media">Média</span></li>
+              </ul>
+            </section>
+          </div>
+          <aside class="grade__lateral">
+            <section class="caixa caixa--pad" style="padding:var(--esp-6)"><h2 class="caixa__titulo" style="margin-bottom:var(--esp-4)">Próxima doação possível</h2>
+              <div class="contador"><span class="contador__numero">32d</span><p class="contador__texto">Faltam 32 dias para sua próxima aptidão de doador.</p></div>
+              <div class="acoes"><button class="botao botao--primario botao--compacto">Agendar</button><button class="botao botao--secundario botao--compacto">Notificar</button></div>
+            </section>
+            <section class="caixa caixa--pad" style="padding:var(--esp-6)"><h2 class="caixa__titulo" style="margin-bottom:var(--esp-4)">Hemocentro mais próximo</h2>
+              <div class="mapa"></div>
+              <p class="local__nome">Hemocentro Regional</p><p class="local__endereco">Avenida Francisco Sales, 1111 - Funcionários</p><p class="local__distancia">3,2 Km de você</p>
+            </section>
+            <a class="chamada" href="#quiz" style="text-decoration:none"><span class="chamada__icone"><svg class="i" width="22" height="22"><use href="#i-ajuda"/></svg></span><span><span class="chamada__titulo" style="display:block">Faça sua pré-triagem</span><span class="chamada__texto">Descubra se você está apto a doar hoje respondendo a 5 perguntas rápidas.</span></span></a>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= DOADOR · LISTA DE CAMPANHAS ================= -->
+    <div class="tela pagina" id="campanhas">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio">Início</a><a class="topo__link" href="#campanhas" aria-current="page">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">C</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="grade">
+          <div style="display:grid;gap:var(--esp-5)">
+            <div class="pagina__cabecalho"><h1 class="pagina__titulo">Campanhas Ativas</h1><button class="botao botao--secundario botao--compacto"><svg class="i" width="18" height="18"><use href="#i-filtro"/></svg>Filtrar</button></div>
+            <ul class="lista-campanhas">
+              <li class="caixa caixa--foto"><div class="midia"><span class="midia__tipo tipo tipo--grande">O-</span><span class="midia__selo selo selo--alta">Alta</span></div><div class="campanha__corpo" style="padding:var(--esp-5)"><h2 class="campanha__titulo campanha__titulo--sm">Estoques se esgotando no Hemocentro…</h2><p class="campanha__meta"><span>Distância: 3,2 Km</span><span>Prazo: 48 Horas</span></p></div></li>
+              <li class="caixa caixa--foto"><div class="midia"><span class="midia__tipo tipo tipo--grande">A+</span><span class="midia__selo selo selo--media">Média</span></div><div class="campanha__corpo" style="padding:var(--esp-5)"><h2 class="campanha__titulo campanha__titulo--sm">Campanha Hospital Central</h2><p class="campanha__meta"><span>Distância: 1,8 Km</span><span>Prazo: 5 dias</span></p></div></li>
+            </ul>
+          </div>
+          <aside class="caixa caixa--pad" style="padding:var(--esp-5)"><h2 class="caixa__titulo" style="margin-bottom:var(--esp-4)">Mapa das Campanhas</h2><div class="mapa"></div><button class="botao botao--primario botao--compacto botao--largura-total" style="margin-top:var(--esp-4)">Criar Campanha</button></aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= DOADOR · DETALHE DA CAMPANHA ================= -->
+    <div class="tela pagina" id="detalhe">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio">Início</a><a class="topo__link" href="#campanhas" aria-current="page">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">C</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="grade grade--lateral-larga" style="--lateral:23rem">
+          <article class="caixa caixa--foto">
+            <div class="midia"><span class="midia__tipo tipo tipo--grande">O-</span><span class="midia__selo selo selo--alta">Alta</span></div>
+            <div class="campanha__corpo">
+              <h1 class="campanha__titulo">Estoques se esgotando no Hemocentro…</h1>
+              <p class="campanha__texto">O Hemocentro do Estado está com falta crítica de sangue O-. Este tipo é essencial para emergências pois é o doador universal. Diante de baixas sazonais de inverno, solicitamos o apoio urgente da comunidade de Belo Horizonte. Cada doação pode salvar até quatro vidas.</p>
+              <dl class="metricas"><div class="metrica"><dt class="metrica__rotulo">Distância</dt><dd class="metrica__valor">3,2 Km</dd></div><div class="metrica"><dt class="metrica__rotulo">Prazo</dt><dd class="metrica__valor">48 Horas</dd></div><div class="metrica"><dt class="metrica__rotulo">Prioridade</dt><dd class="metrica__valor metrica__valor--critica">Crítica</dd></div></dl>
+              <div class="acoes"><a class="botao botao--primario" href="#modal">Agendar Doação</a><button class="botao botao--secundario"><svg class="i" width="18" height="18"><use href="#i-compartilhar"/></svg>Compartilhar</button></div>
+            </div>
+          </article>
+          <aside class="caixa caixa--pad" style="padding:var(--esp-6)"><h2 class="caixa__titulo" style="margin-bottom:var(--esp-4)">Localização</h2><div class="mapa"></div><button class="botao botao--contorno botao--largura-total" style="margin-top:var(--esp-4)"><svg class="i" width="18" height="18"><use href="#i-pin"/></svg>Como chegar</button></aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= MODAL DE AGENDAMENTO ================= -->
+    <div class="tela pagina" id="modal">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio">Início</a><a class="topo__link" href="#campanhas" aria-current="page">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">C</span></div>
+      </div></header>
+      <div class="sobreposicao">
+        <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-titulo">
+          <span class="dialogo__icone"><svg class="i" width="22" height="22"><use href="#i-calendario"/></svg></span>
+          <h2 class="dialogo__titulo" id="dlg-titulo">Deseja agendar uma ida ao hemocentro?</h2>
+          <p class="dialogo__texto">Se sim, por favor confirme seus dados pessoais cadastrados para que possamos enviar para o hemocentro:</p>
+          <dl class="dados">
+            <div class="dados__linha"><dt>Nome Completo</dt><dd>Maria da Silva</dd></div>
+            <div class="dados__linha"><dt>Data de Nascimento</dt><dd>14/06/1995</dd></div>
+            <div class="dados__linha"><dt>CPF</dt><dd>123.456.789-00</dd></div>
+            <div class="dados__linha"><dt>Endereço</dt><dd>Avenida Francisco Sales, 1111 - Centro</dd></div>
+            <div class="dados__linha"><dt>Telefone</dt><dd>(31) 98765-4321</dd></div>
+            <div class="dados__linha"><dt>E-mail</dt><dd>maria.silva@email.com</dd></div>
+          </dl>
+          <div class="dialogo__acoes"><button class="botao botao--primario">Sim, e confirmo meus dados</button><a class="botao botao--secundario" href="#detalhe">Não</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= QUIZ · LISTA ================= -->
+    <div class="tela pagina" id="quiz">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio">Início</a><a class="topo__link" href="#campanhas">Campanhas</a><a class="topo__link" href="#quiz" aria-current="page">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">C</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="pagina__cabecalho"><div><h1 class="pagina__titulo">Quizzes Informativos</h1><p class="pagina__subtitulo">Aprenda mais sobre doação de sangue de forma rápida e descontraída.</p></div></div>
+        <div class="grade-quizzes">
+          <article class="caixa caixa--foto quiz-card"><div class="midia" style="aspect-ratio:2/1"></div><div class="quiz-card__corpo"><h2 class="quiz-card__titulo">Qual é seu tipo sanguíneo?</h2><p class="quiz-card__texto">Entenda sua importância e compatibilidade com outros tipos.</p><button class="botao botao--primario botao--compacto">Jogar</button></div></article>
+          <article class="caixa caixa--foto quiz-card"><div class="midia" style="aspect-ratio:2/1"></div><div class="quiz-card__corpo"><h2 class="quiz-card__titulo">Verdade ou Mito sobre doação</h2><p class="quiz-card__texto">Esclareça dúvidas comuns sobre a doação de sangue.</p><button class="botao botao--primario botao--compacto">Jogar</button></div></article>
+          <article class="caixa caixa--foto quiz-card"><div class="midia" style="aspect-ratio:2/1"></div><div class="quiz-card__corpo"><h2 class="quiz-card__titulo">Tá pronto pra doar?</h2><p class="quiz-card__texto">Confira os cuidados essenciais antes de ir ao hemocentro.</p><button class="botao botao--primario botao--compacto">Jogar</button></div></article>
+          <article class="caixa caixa--foto quiz-card"><div class="midia" style="aspect-ratio:2/1"></div><div class="quiz-card__corpo"><h2 class="quiz-card__titulo">Cuidados após a doação</h2><p class="quiz-card__texto">Saiba como se recuperar bem e manter-se hidratado depois.</p><button class="botao botao--primario botao--compacto">Jogar</button></div></article>
+        </div>
+        <section aria-labelledby="pre"><h2 class="secao__titulo" id="pre">Quiz Pré-Triagem</h2>
+          <div class="chamada chamada--larga"><span class="chamada__icone"><svg class="i" width="28" height="28"><use href="#i-ajuda"/></svg></span><div class="chamada__corpo"><h3 class="chamada__titulo">Posso doar sangue?</h3><p class="chamada__texto">Descubra em poucos passos se você atende aos critérios básicos e requisitos regulamentares para doação de sangue no Brasil antes de agendar sua ida ao hemocentro.</p></div><a class="botao botao--primario botao--compacto" href="#pergunta">Começar Pré-Triagem</a></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= QUIZ · PERGUNTA ================= -->
+    <div class="tela pagina" id="pergunta">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio">Início</a><a class="topo__link" href="#campanhas">Campanhas</a><a class="topo__link" href="#quiz" aria-current="page">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">C</span></div>
+      </div></header>
+      <main class="pagina__conteudo pagina__conteudo--estreito">
+        <div class="progresso">
+          <div class="progresso__cabecalho"><h1 class="progresso__titulo">Pré-Triagem</h1><span class="progresso__meta">Questão 2 de 10 • 21% concluído</span></div>
+          <div class="progresso__trilho" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="21"><div class="progresso__barra" style="--valor:21%"></div></div>
+        </div>
+        <form class="caixa caixa--pad pergunta">
+          <div class="pergunta__cabecalho"><h2 class="pergunta__titulo">Você dormiu bem na noite anterior e está hidratado?</h2><p class="pergunta__texto">Ter dormido pelo menos 6 horas nas últimas 24 horas e ingerir líquidos é fundamental para a sua segurança.</p></div>
+          <fieldset class="opcoes">
+            <legend class="sr-only">Sua resposta</legend>
+            <label class="opcao"><input class="opcao__radio" type="radio" name="p2" checked />Sim, dormi bem e me sinto bem hidratado.</label>
+            <label class="opcao"><input class="opcao__radio" type="radio" name="p2" />Não, dormi pouco ou não me hidratei corretamente.</label>
+            <label class="opcao"><input class="opcao__radio" type="radio" name="p2" />Não sei informar / Indiferente.</label>
+          </fieldset>
+          <div class="pergunta__rodape"><button type="button" class="botao botao--secundario botao--compacto">Voltar</button><a class="botao botao--primario botao--compacto" href="#resultado">Próxima pergunta</a></div>
+        </form>
+      </main>
+    </div>
+
+    <!-- ================= QUIZ · RESULTADO ================= -->
+    <div class="tela pagina" id="resultado">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio">Início</a><a class="topo__link" href="#campanhas">Campanhas</a><a class="topo__link" href="#quiz" aria-current="page">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">C</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="pagina__cabecalho"><div><h1 class="pagina__titulo">Resultado da Pré-Triagem</h1><p class="pagina__subtitulo">Veja o relatório de compatibilidade com base nas suas respostas.</p></div></div>
+        <div class="grade">
+          <div style="display:grid;gap:var(--esp-5)">
+            <section class="caixa caixa--pad"><h2 class="caixa__titulo">Resumo dos Critérios</h2><p class="resultado__resumo" style="margin-top:var(--esp-3)">Você atendeu a <span class="destaque-numero">38%</span> dos critérios recomendados para doação direta hoje. Não soube informar <strong>12%</strong> das respostas obrigatórias.</p></section>
+            <section class="caixa caixa--pad"><h2 class="caixa__titulo">Relatório de Conformidade</h2>
+              <ul class="barras">
+                <li><div class="barras__cabecalho"><span>Requisitos Básicos</span><strong>21%</strong></div><div class="progresso__trilho"><div class="progresso__barra" style="--valor:21%"></div></div></li>
+                <li><div class="barras__cabecalho"><span>Impedimentos Temporários</span><strong>21%</strong></div><div class="progresso__trilho"><div class="progresso__barra" style="--valor:21%"></div></div></li>
+                <li><div class="barras__cabecalho"><span>Impedimentos Definitivos</span><strong>21%</strong></div><div class="progresso__trilho"><div class="progresso__barra" style="--valor:21%"></div></div></li>
+              </ul>
+            </section>
+            <p class="aviso"><strong>Atenção:</strong> Esse relatório é meramente informativo e não substitui de forma alguma a triagem clínica e laboratorial feita presencialmente pelo hemocentro no dia da sua doação. É de extrema importância comparecer ao local e realizar os exames regulamentares.</p>
+          </div>
+          <aside class="caixa caixa--pad" style="padding:var(--esp-6)">
+            <span class="selo selo--inelegivel">Não Elegível</span>
+            <h2 class="resultado__titulo">Você ainda não pode doar.</h2>
+            <p class="resultado__texto">De acordo com seus impedimentos informados, você poderá estar apto e elegível para uma nova doação em <span class="destaque-numero">36 dias</span>.</p>
+            <hr class="resultado__divisor" />
+            <p class="resultado__texto" style="margin:0">Me notificar em 36 dias:</p>
+            <div class="linha-aviso"><div><span class="linha-aviso__titulo">Aviso de aptidão</span><span class="linha-aviso__texto">Disparar lembrete via SMS/E-mail</span></div><button class="botao botao--primario botao--compacto">Notificar-me</button></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= PERFIL ================= -->
+    <div class="tela pagina" id="perfil">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#doador-inicio">Início</a><a class="topo__link" href="#campanhas">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#perfil" aria-current="page">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">M</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="pagina__cabecalho"><div><h1 class="pagina__titulo">Meu Perfil</h1><p class="pagina__subtitulo">Mantenha suas informações sempre atualizadas para agilizar suas doações.</p></div></div>
+        <div class="perfil">
+          <section class="caixa perfil__resumo"><div class="avatar-edicao"><span class="avatar avatar--grande">MS</span><button class="avatar-edicao__botao" aria-label="Trocar foto"><svg class="i" width="18" height="18"><use href="#i-camera"/></svg></button></div><h2 class="perfil__nome">Mateus Santos</h2><p class="perfil__desde">Doador Voluntário desde 2024</p></section>
+          <form class="caixa caixa--pad formulario"><h2 class="formulario__secao">Dados Pessoais</h2>
+            <div class="grade-campos">
+              <div class="campo"><label class="campo__rotulo" for="pf-nome">Nome Completo</label><div class="campo__controle"><input class="campo__entrada" id="pf-nome" value="Mateus Santos Ferreira" /></div></div>
+              <div class="campo"><label class="campo__rotulo" for="pf-mail">E-mail</label><div class="campo__controle"><input class="campo__entrada" id="pf-mail" type="email" value="mateus.santos@email.com" /></div></div>
+              <div class="campo"><label class="campo__rotulo" for="pf-gen">Gênero</label><div class="campo__controle"><input class="campo__entrada" id="pf-gen" value="Masculino" /></div></div>
+              <div class="campo"><label class="campo__rotulo" for="pf-peso">Peso Atual</label><div class="campo__controle"><input class="campo__entrada campo__entrada--numeros" id="pf-peso" value="78 kg" /></div></div>
+            </div>
+            <div class="formulario__rodape" style="justify-content:flex-end"><button type="button" class="botao botao--primario botao--compacto">Salvar Alterações</button></div>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= HEMOCENTRO · PAINEL ================= -->
+    <div class="tela pagina" id="hemocentro-inicio">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#hemocentro-inicio" aria-current="page">Início</a><a class="topo__link" href="#hemocentro-detalhe">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#notificacoes">Notificações</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">H</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="pagina__cabecalho"><div><h1 class="pagina__titulo">Painel do Hemocentro</h1><p class="pagina__subtitulo">Acompanhe as campanhas de doação de sangue e o engajamento dos voluntários.</p></div>
+          <div class="caixa resumo"><span class="resumo__icone"><svg class="i" width="22" height="22"><use href="#i-pessoa"/></svg></span><div><span class="resumo__rotulo">Total de Agendados</span><span class="resumo__valor">846 voluntários</span></div></div></div>
+        <section class="caixa caixa--pad" aria-labelledby="hist"><h2 class="caixa__titulo" id="hist" style="margin-bottom:var(--esp-4)">Histórico de Campanhas</h2>
+          <div class="tabela-rolagem"><table class="tabela">
+            <thead><tr><th scope="col">Data</th><th scope="col">Título da Campanha</th><th scope="col">Status</th><th scope="col">Tipo Sanguíneo</th><th scope="col" class="tabela__num">Agendados</th></tr></thead>
+            <tbody>
+              <tr><td>10/09/2026</td><td class="tabela__titulo">Campanha Hospital Central</td><td><span class="selo selo--ativo">Ativo</span></td><td><span class="tipo tipo--suave">A+</span></td><td class="tabela__num tabela__titulo">129</td></tr>
+              <tr><td>06/07/2026</td><td class="tabela__titulo">Doação emergencial Santa Casa</td><td><span class="selo selo--expirado">Expirado</span></td><td><span class="tipo tipo--suave">B+</span></td><td class="tabela__num tabela__titulo">361</td></tr>
+              <tr><td>19/05/2026</td><td class="tabela__titulo">Mobilização universitária</td><td><span class="selo selo--expirado">Expirado</span></td><td><span class="tipo tipo--suave">A-</span></td><td class="tabela__num tabela__titulo">226</td></tr>
+              <tr><td>07/02/2026</td><td class="tabela__titulo">Reposição mensal Hemocentro</td><td><span class="selo selo--expirado">Expirado</span></td><td><span class="tipo tipo--suave">O+</span></td><td class="tabela__num tabela__titulo">130</td></tr>
+            </tbody></table></div>
+        </section>
+      </main>
+      <a class="botao botao--primario botao--flutuante" href="#criar"><svg class="i" width="20" height="20"><use href="#i-mais"/></svg>Criar Campanha</a>
+    </div>
+
+    <!-- ================= HEMOCENTRO · DETALHE ================= -->
+    <div class="tela pagina" id="hemocentro-detalhe">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#hemocentro-inicio">Início</a><a class="topo__link" href="#hemocentro-detalhe" aria-current="page">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#notificacoes">Notificações</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">H</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="grade grade--lateral-larga" style="--lateral:25rem">
+          <article class="caixa caixa--foto">
+            <div class="midia"><span class="midia__tipo tipo tipo--grande">O-</span><span class="midia__selo selo selo--alta">Alta</span></div>
+            <div class="campanha__corpo">
+              <h1 class="campanha__titulo">Estoques se esgotando no Hemocentro…</h1>
+              <p class="campanha__texto">O Hemocentro do Estado está com falta crítica de sangue O-. Este tipo é essencial para emergências pois é o doador universal. Diante de baixas sazonais de inverno, solicitamos o apoio urgente da comunidade de Belo Horizonte. Cada doação pode salvar até quatro vidas.</p>
+              <dl class="metricas"><div class="metrica"><dt class="metrica__rotulo">Distância</dt><dd class="metrica__valor">3,2 Km</dd></div><div class="metrica"><dt class="metrica__rotulo">Prazo</dt><dd class="metrica__valor">48 Horas</dd></div><div class="metrica"><dt class="metrica__rotulo">Prioridade</dt><dd class="metrica__valor metrica__valor--critica">Crítica</dd></div></dl>
+              <div class="acoes"><a class="botao botao--primario" href="#criar">Editar Campanha</a><button class="botao botao--secundario"><svg class="i" width="18" height="18"><use href="#i-compartilhar"/></svg>Compartilhar</button></div>
+            </div>
+          </article>
+          <aside class="grade__lateral">
+            <section class="caixa caixa--pad" style="padding:var(--esp-6)"><div class="caixa__cabecalho"><h2 class="caixa__titulo">Lista de Agendados</h2><span class="caixa__destaque">4 confirmados</span></div>
+              <ol class="agendados">
+                <li class="agendados__linha agendados__linha--cabecalho"><span>Voluntário</span><span>Tipo</span><span class="agendados__hora">Horário</span></li>
+                <li class="agendados__linha"><span class="agendados__indice">1</span><span>Carlos Eduardo Santos</span><span class="agendados__tipo">O-</span><span class="agendados__hora">08:30</span></li>
+                <li class="agendados__linha"><span class="agendados__indice">2</span><span>Beatriz Oliveira</span><span class="agendados__tipo">O-</span><span class="agendados__hora">09:15</span></li>
+                <li class="agendados__linha"><span class="agendados__indice">3</span><span>Rodrigo Alencar Silva</span><span class="agendados__tipo">O-</span><span class="agendados__hora">10:00</span></li>
+                <li class="agendados__linha"><span class="agendados__indice">4</span><span>Mariana Souza Costa</span><span class="agendados__tipo">O-</span><span class="agendados__hora">11:30</span></li>
+              </ol>
+            </section>
+            <section class="caixa caixa--pad" style="padding:var(--esp-6)"><h2 class="caixa__titulo" style="margin-bottom:var(--esp-4)">Localização do Posto</h2><div class="mapa"></div></section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= HEMOCENTRO · CRIAR CAMPANHA ================= -->
+    <div class="tela pagina" id="criar">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#hemocentro-inicio">Início</a><a class="topo__link" href="#criar" aria-current="page">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">H</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="pagina__cabecalho"><div><h1 class="pagina__titulo">Criar Campanha de Doação</h1><p class="pagina__subtitulo">Mobilize doadores em sua região criando uma campanha de apelo emergencial.</p></div></div>
+        <form class="caixa caixa--pad formulario"><h2 class="formulario__secao">Informações da Campanha</h2>
+          <div class="campo"><label class="campo__rotulo" for="c-nome">Nome da Campanha</label><div class="campo__controle"><input class="campo__entrada" id="c-nome" placeholder="Ex: Necessidade crítica de sangue O negativo para emergências cirúrgicas" /></div></div>
+          <div class="grade-campos grade-campos--campanha">
+            <div class="campo"><label class="campo__rotulo" for="c-tipo">Tipo Sanguíneo Necessário</label><div class="campo__controle"><input class="campo__entrada" id="c-tipo" placeholder="Ex: O- (Qualquer tipo se geral)" /></div></div>
+            <div class="campo"><label class="campo__rotulo" for="c-ini">Data Início</label><div class="campo__controle"><input class="campo__entrada campo__entrada--numeros" id="c-ini" placeholder="XX/XX/XXXX" /></div></div>
+            <div class="campo"><label class="campo__rotulo" for="c-fim">Data Término</label><div class="campo__controle"><input class="campo__entrada campo__entrada--numeros" id="c-fim" placeholder="XX/XX/XXXX" /></div></div>
+          </div>
+          <div class="campo"><label class="campo__rotulo" for="c-local">Local de Coleta / Hemocentro de destino</label><div class="campo__controle"><input class="campo__entrada" id="c-local" placeholder="Ex: Hemocentro Regional de Belo Horizonte - Hemonúcleo Centro" /></div></div>
+          <div class="campo"><label class="campo__rotulo" for="c-desc">Descrição do Apelo</label><div class="campo__controle"><textarea class="campo__entrada campo__entrada--area" id="c-desc" placeholder="Ex: Detalhe as necessidades dos pacientes, horários especiais de atendimento, orientações básicas aos doadores voluntários…"></textarea></div></div>
+          <div class="formulario__rodape"><p class="formulario__nota">* Ao criar a campanha, os doadores aptos na região receberão alertas informando do apelo.</p><div class="acoes acoes--fim"><a class="botao botao--secundario" href="#hemocentro-inicio">Cancelar</a><button type="button" class="botao botao--primario botao--compacto" style="min-height:2.75rem">Criar Campanha</button></div></div>
+        </form>
+      </main>
+    </div>
+
+    <!-- ================= NOTIFICAÇÕES ================= -->
+    <div class="tela pagina" id="notificacoes">
+      <header class="topo"><div class="topo__interno">
+        <span class="logo logo--padrao"><span class="logo__simbolo"><svg class="logo__gota"><use href="#i-gota"/></svg></span><span class="logo__nome">VemDoar</span></span>
+        <nav class="topo__nav" aria-label="Principal"><a class="topo__link" href="#hemocentro-inicio">Início</a><a class="topo__link" href="#hemocentro-detalhe">Campanhas</a><a class="topo__link" href="#quiz">Quiz</a><a class="topo__link" href="#notificacoes" aria-current="page">Notificações</a><a class="topo__link" href="#perfil">Perfil</a></nav>
+        <div class="topo__acoes"><button class="botao-icone" aria-label="Notificações"><svg class="i" width="20" height="20"><use href="#i-sino"/></svg></button><span class="avatar">H</span></div>
+      </div></header>
+      <main class="pagina__conteudo">
+        <div class="pagina__cabecalho"><div><h1 class="pagina__titulo">Notificações</h1><p class="pagina__subtitulo">Central de avisos e comunicações diretas da plataforma VemDoar.</p></div></div>
+        <ul class="lista-notificacoes">
+          <li class="caixa notificacao"><span class="notificacao__icone"><svg class="i" width="22" height="22"><use href="#i-sino"/></svg></span><div><h2 class="notificacao__titulo">Lembrete de triagem amanhã!</h2><p class="notificacao__texto">Você não se esqueceu do nosso encontro amanhã né? Venha fazer a triagem na Rua Francisco Sales, 1111 - Centro a partir das 08:00.</p></div><span class="notificacao__tempo">Há 2 horas</span></li>
+          <li class="caixa notificacao notificacao--info"><span class="notificacao__icone"><svg class="i" width="22" height="22"><use href="#i-relogio"/></svg></span><div><h2 class="notificacao__titulo">Faltam 10 dias pra você estar elegível novamente!</h2><p class="notificacao__texto">Ei, faltam 10 dias para você conseguir doar sangue novamente, isso pode salvar uma vida! Já vá se preparando e bebendo bastante água.</p></div><span class="notificacao__tempo">Há 1 dia</span></li>
+          <li class="caixa notificacao"><span class="notificacao__icone"><svg width="22" height="22"><use href="#i-gota"/></svg></span><div><h2 class="notificacao__titulo">Urgência de Sangue O- no Hospital Central</h2><p class="notificacao__texto">Hemocentro de Belo Horizonte solicita doações emergenciais de doadores do tipo O-. Compartilhe esta campanha com seus amigos.</p></div><span class="notificacao__tempo">Há 3 dias</span></li>
+        </ul>
+      </main>
+      <a class="botao botao--primario botao--flutuante" href="#criar"><svg class="i" width="20" height="20"><use href="#i-mais"/></svg>Criar Campanha</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+.cartao-pergunta {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.cartao-pergunta__pergunta {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.cartao-pergunta__pergunta:focus {
+  outline: none;
+}
+
+.cartao-pergunta__explicacao {
+  margin-top: calc(-1 * var(--esp-2));
+  color: var(--cor-tinta-suave);
+}
+
+.cartao-pergunta__acoes {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--esp-3);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--cor-linha);
+}
+
+@media (min-width: 30rem) {
+  .cartao-pergunta__acoes {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .cartao-pergunta__acoes--so-avancar {
+    justify-content: flex-end;
+  }
+}

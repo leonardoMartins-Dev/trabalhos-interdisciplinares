@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RecyGo — Cadastro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne','sans-serif'],
+            body: ['DM Sans','sans-serif'],
+          },
+          colors: {
+            g: { 50:'#f0faf0', 100:'#d4f0d4', 200:'#a8dfa8', 400:'#4caf4c', 600:'#2e7d32', 800:'#1b5e20', 900:'#0d3311' },
+            n: { 50:'#fafcf8', 100:'#f5f8f2', 150:'#e8ede3', 200:'#d4dace', 300:'#b8c4ae', 400:'#7a8a6e', 500:'#4a5240', 600:'#2d3529', 700:'#1a1f17' },
+            s: { 100:'#e8ede0', 300:'#b8c9a0', 500:'#6b8f47' },
+            t: { 50:'#e8f5f5', 400:'#26a69a', 600:'#00796b' },
+          },
+          boxShadow: {
+            green: '0 4px 20px rgba(46,125,50,0.3)',
+            up:    '0 -8px 40px rgba(0,0,0,0.12)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *  { box-sizing: border-box }
+    body { font-family: 'DM Sans', sans-serif; }
+    @media(min-width:768px){
+      .auth-split  { flex-direction: row !important }
+      .auth-left   { width:50%!important; justify-content:center!important; padding:64px 56px!important }
+      .auth-right  { width:50%!important; border-radius:28px 0 0 28px!important; display:flex!important;
+                     flex-direction:column!important; justify-content:center!important;
+                     padding:56px!important; box-shadow:-18px 0 40px rgba(0,0,0,.12)!important }
+    }
+  </style>
+</head>
+<body class="bg-n-50 text-n-700 min-h-screen">
+
+<div class="auth-split flex flex-col min-h-screen bg-gradient-to-b from-g-800 via-g-600 to-s-500 md:flex-row">
+
+  <!-- Lado esquerdo — hero -->
+  <div class="auth-left flex flex-col justify-end px-7 pt-12 pb-8 text-white">
+    <div class="flex items-center gap-2 mb-8">
+      <div class="w-9 h-9 rounded-xl bg-g-400 flex items-center justify-center font-display font-bold text-white text-sm shadow-green">R</div>
+      <span class="font-display font-bold text-xl text-white">RecyGo</span>
+    </div>
+    <h1 class="font-display font-extrabold text-4xl leading-none tracking-tight mb-3">Cadastro<br>RecyGo</h1>
+    <p class="text-sm text-white/70 font-light leading-relaxed">Escolha o tipo de cadastro<br>que deseja realizar</p>
+  </div>
+
+  <!-- Lado direito — card de opções -->
+  <div class="auth-right bg-white rounded-t-[28px] px-7 py-8 shadow-up flex flex-col">
+    <h2 class="font-display font-bold text-xl text-n-700 mb-1">O que deseja cadastrar?</h2>
+    <p class="text-sm text-n-400 mb-6">Selecione uma das opções abaixo</p>
+
+    <!-- Condomínio -->
+    <a href="Condominios/index.html" class="w-full flex items-center gap-4 p-4 bg-n-100 border-[1.5px] border-n-200 rounded-2xl hover:border-g-400 hover:bg-g-50 transition-all mb-3 text-left group no-underline">
+      <div class="w-11 h-11 rounded-2xl bg-g-50 border border-g-100 flex items-center justify-center text-xl flex-shrink-0">🏢</div>
+      <div class="flex-1">
+        <p class="font-display font-bold text-sm text-n-700">Condomínio</p>
+        <p class="text-xs text-n-400 mt-0.5">Cadastre seu condomínio e gere o QR Code para os moradores</p>
+      </div>
+      <svg class="text-n-300 group-hover:text-g-600 transition-colors flex-shrink-0" width="16" height="16" fill="none" viewBox="0 0 16 16">
+        <path d="M5 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <!-- Morador -->
+    <a href="Moradores/index.html" class="w-full flex items-center gap-4 p-4 bg-n-100 border-[1.5px] border-n-200 rounded-2xl hover:border-g-400 hover:bg-g-50 transition-all mb-3 text-left group no-underline">
+      <div class="w-11 h-11 rounded-2xl bg-t-50 border border-t-400/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+      <div class="flex-1">
+        <p class="font-display font-bold text-sm text-n-700">Morador</p>
+        <p class="text-xs text-n-400 mt-0.5">Cadastre-se como morador de um condomínio já existente</p>
+      </div>
+      <svg class="text-n-300 group-hover:text-g-600 transition-colors flex-shrink-0" width="16" height="16" fill="none" viewBox="0 0 16 16">
+        <path d="M5 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <div class="flex items-start gap-2.5 p-3.5 bg-g-50 border border-g-100 rounded-2xl mt-2 text-xs text-n-500 leading-relaxed">
+      <span class="text-base flex-shrink-0 mt-0.5">💡</span>
+      <span>
+        Já tem conta?
+        <strong
+          class="text-g-800 cursor-pointer hover:underline"
+          onclick="window.location.href='/modulos/Login/index.html'"
+        >Faça login</strong>
+        para acessar o painel diretamente.
+      </span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

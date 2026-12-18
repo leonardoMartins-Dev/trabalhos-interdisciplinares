@@ -1,0 +1,101 @@
+.historico-agendamentos {
+  display: grid;
+  gap: var(--esp-4);
+  padding: var(--esp-6);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+.historico-agendamentos__titulo {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.historico-agendamentos__vazio {
+  color: var(--cor-tinta-suave);
+}
+
+.historico-agendamentos__caixa {
+  overflow-x: auto;
+}
+
+.historico-agendamentos__tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-sm);
+}
+
+.historico-agendamentos__tabela th {
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--cor-trilho);
+  font-weight: 500;
+  text-align: left;
+  color: var(--cor-tinta-suave);
+}
+
+.historico-agendamentos__tabela th:first-child {
+  border-radius: var(--raio-md) 0 0 var(--raio-md);
+}
+
+.historico-agendamentos__tabela th:last-child {
+  border-radius: 0 var(--raio-md) var(--raio-md) 0;
+}
+
+.historico-agendamentos__tabela td {
+  padding: var(--esp-4);
+  border-bottom: 1px solid var(--cor-linha);
+  vertical-align: middle;
+}
+
+.historico-agendamentos__data {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.historico-agendamentos__campanha {
+  font-weight: 650;
+}
+
+/* No celular cada linha vira um cartão, com o nome da coluna antes de cada valor */
+@media (max-width: 40rem) {
+  .historico-agendamentos {
+    padding: var(--esp-4);
+  }
+
+  .historico-agendamentos__tabela,
+  .historico-agendamentos__tabela tbody,
+  .historico-agendamentos__tabela tr,
+  .historico-agendamentos__tabela td {
+    display: block;
+  }
+
+  .historico-agendamentos__tabela thead {
+    display: none;
+  }
+
+  .historico-agendamentos__tabela tr {
+    padding-block: var(--esp-3);
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .historico-agendamentos__tabela td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    padding: var(--esp-1) 0;
+    border-bottom: 0;
+    text-align: right;
+  }
+
+  .historico-agendamentos__tabela td::before {
+    content: attr(data-rotulo);
+    flex: none;
+    font-size: var(--texto-xs);
+    font-weight: 400;
+    color: var(--cor-tinta-suave);
+    text-align: left;
+  }
+}

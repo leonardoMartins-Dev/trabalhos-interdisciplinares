@@ -1,0 +1,193 @@
+.conquistas {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.conquistas__conteudo {
+  display: grid;
+  gap: var(--esp-6);
+  width: min(100% - 2rem, 56rem);
+  margin: 0 auto;
+  padding-block: var(--esp-8) var(--esp-12);
+}
+
+.conquistas__titulo {
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.conquistas__subtitulo {
+  margin-top: var(--esp-2);
+  color: var(--cor-tinta-suave);
+}
+
+.conquistas__estado {
+  padding-block: var(--esp-8);
+  color: var(--cor-tinta-suave);
+}
+
+.conquistas__falha {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-3);
+}
+
+.conquistas__nivel,
+.conquistas__proxima,
+.conquistas__convite {
+  display: grid;
+  min-width: 0;
+  gap: var(--esp-4);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+/* A carteirinha é a assinatura da tela: um único campo inteiro de vermelho. */
+.conquistas__nivel {
+  gap: var(--esp-5);
+  background: var(--cor-sangue);
+  color: var(--cor-sobre-sangue);
+  font-variant-numeric: tabular-nums;
+}
+
+.conquistas__nivel-topo,
+.conquistas__proxima-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+}
+
+.conquistas__nivel-topo h2 {
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.conquistas__nivel-topo p {
+  margin-top: var(--esp-1);
+  color: var(--cor-sobre-sangue-suave);
+}
+
+.conquistas__nivel-selo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--cor-sobre-sangue-suave);
+  border-radius: 50%;
+}
+
+.conquistas__barra {
+  height: var(--esp-2);
+  overflow: hidden;
+  border-radius: var(--raio-sm);
+  background: var(--cor-linha);
+}
+
+.conquistas__barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cor-tinta);
+}
+
+.conquistas__barra--nivel {
+  height: var(--esp-3);
+  margin-top: var(--esp-3);
+  background: var(--cor-sangue-profundo);
+}
+
+.conquistas__barra--nivel span {
+  background: var(--cor-sobre-sangue);
+}
+
+.conquistas__nivel-progresso {
+  font-weight: 650;
+}
+
+.conquistas__impacto {
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--cor-sobre-sangue-suave);
+  font-size: var(--texto-lg);
+  font-weight: 600;
+}
+
+.conquistas__proxima,
+.conquistas__convite {
+  border: 1px solid var(--cor-linha);
+}
+
+.conquistas__proxima h2,
+.conquistas__colecao h2,
+.conquistas__convite h2 {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.conquistas__proxima-topo {
+  justify-content: space-between;
+}
+
+.conquistas__proxima-topo h3 {
+  margin-bottom: var(--esp-2);
+  font-size: var(--texto-lg);
+}
+
+.conquistas__proxima p,
+.conquistas__convite p {
+  color: var(--cor-tinta-suave);
+}
+
+.conquistas__proxima-contagem {
+  margin-bottom: var(--esp-2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.conquistas__proxima-falta {
+  margin-top: var(--esp-2);
+  font-size: var(--texto-sm);
+}
+
+.conquistas__colecao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-4);
+}
+
+.conquistas__colecao-topo p {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.conquistas__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conquistas__convite .botao {
+  justify-self: start;
+  text-decoration: none;
+}
+
+@media (min-width: 48rem) {
+  .conquistas__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .conquista-item {
+    padding: var(--esp-6);
+  }
+}

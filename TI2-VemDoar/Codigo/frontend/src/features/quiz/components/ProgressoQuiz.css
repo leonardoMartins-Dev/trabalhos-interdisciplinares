@@ -1,0 +1,40 @@
+.progresso-quiz {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.progresso-quiz__cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.progresso-quiz__titulo {
+  font-size: var(--titulo-sm);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--cor-sangue-escuro);
+}
+
+.progresso-quiz__contagem {
+  flex: none;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progresso-quiz__trilho {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--cor-linha);
+  overflow: hidden;
+}
+
+.progresso-quiz__barra {
+  width: var(--valor, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cor-sangue);
+  transition: width var(--dur-media) var(--ease-saida);
+}

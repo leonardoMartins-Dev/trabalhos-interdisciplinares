@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "Please cite this software using these metadata."
+type: software
+title: "VemDoar"
+abstract: "O VemDoar é um sistema desenvolvido para conectar doadores de sangue e hemocentros, visando solucionar o problema de estoque crítico nos bancos de sangue e aumentar o engajamento comunitário."
+
+authors:
+  - family-names: "Valério"
+    given-names: "Gabriel Mota"
+  - family-names: "Aguiar"
+    given-names: "Gabriel Sousa"
+  - family-names: "Souza"
+    given-names: "Henrique Ignacio Ferreira"
+  - family-names: "Costa"
+    given-names: "Igor Rodrigo"
+  - family-names: "Moura"
+    given-names: "João Pedro Oliveira Monteiro"
+  - family-names: "Macedo"
+    given-names: "Leonardo Martins"
+  - name-suffix: "Professor"
+    affiliation: "PUC Minas"
+    family-names: "Maia Filho"
+    given-names: "Danilo de Quadros"
+  - name-suffix: "Professor"
+    affiliation: "PUC Minas"
+    family-names: "Barros"
+    given-names: "Diego Augusto de Faria"
+  - name-suffix: "Professor"
+    affiliation: "PUC Minas"
+    family-names: "Caldeira"
+    given-names: "Laís Soares"
+
+keywords:
+  - "Doação de sangue"
+  - "Hemocentros"
+  - "Saúde"
+  - "Doadores"
+  - "ODS 3"
+
+repository-code: "https://github.com/leonardoMartins-Dev/trabalhos-interdisciplinares/tree/main/TI2-VemDoar"
+url: "https://vemdoar.vercel.app/"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: "2026-11-02"

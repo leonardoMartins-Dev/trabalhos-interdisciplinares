@@ -1,0 +1,41 @@
+.cadastro {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.cadastro__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-5) var(--esp-4);
+}
+
+.cadastro__inteiro,
+.cadastro__grade > .tipos {
+  grid-column: 1 / -1;
+}
+
+.cadastro__regra {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color var(--dur-rapida) ease;
+}
+
+.cadastro__regra--ok {
+  color: var(--cor-sucesso);
+}
+
+.cadastro__termos {
+  margin-top: calc(var(--esp-2) * -1);
+  font-size: var(--texto-xs);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cor-tinta-suave);
+}
+
+/* Até ~360px os campos curtos ficam lado a lado; abaixo disso, um por linha */
+@media (max-width: 23rem) {
+  .cadastro__grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,174 @@
+.quizzes {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.quizzes__conteudo {
+  display: grid;
+  gap: var(--esp-8);
+  align-content: start;
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding-block: var(--esp-8) var(--esp-12);
+}
+
+.quizzes__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.quizzes__subtitulo {
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+.quizzes__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--esp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.quizzes__secao {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.quizzes__titulo-secao {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Card de cada quiz */
+.cartao-quiz {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+.cartao-quiz__capa {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  color: var(--cor-sangue-escuro);
+  background: var(--cor-sangue-claro);
+}
+
+/* Ilustração de capa: preenche a área inteira sem distorcer */
+.cartao-quiz__imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Uma cor de capa por quiz, só para diferenciar os cards.
+   Azul e laranja com os mesmos valores do preview (tokens-app.css não é carregado no app) */
+.cartao-quiz__capa--verdade-ou-mito {
+  color: #1f5fa8;
+  background: #eaf2fb;
+}
+
+.cartao-quiz__capa--antes-de-doar {
+  color: #8f5200;
+  background: #fff4e0;
+}
+
+.cartao-quiz__capa--depois-de-doar {
+  color: var(--cor-sucesso);
+  background: var(--cor-sucesso-fundo);
+}
+
+.cartao-quiz__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-5);
+}
+
+.cartao-quiz__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--texto-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cartao-quiz__descricao {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.cartao-quiz__resultado {
+  margin-top: auto;
+  padding-top: var(--esp-3);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  color: var(--cor-tinta-suave);
+}
+
+/* Link com cara de botão: sem o sublinhado padrão dos links */
+.cartao-quiz .botao,
+.chamada-pre-triagem__botao {
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Chamada para a pré-triagem */
+.chamada-pre-triagem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--esp-4);
+  padding: var(--esp-5);
+  border: 1px solid var(--cor-sangue-selecao);
+  border-radius: var(--raio-xl);
+  background: var(--cor-sangue-claro);
+}
+
+.chamada-pre-triagem__icone {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: var(--cor-sobre-sangue);
+  background: var(--cor-sangue);
+}
+
+.chamada-pre-triagem__texto {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.chamada-pre-triagem__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--texto-lg);
+  font-weight: 700;
+  color: var(--cor-tinta);
+}
+
+.chamada-pre-triagem__botao {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+  .chamada-pre-triagem {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .chamada-pre-triagem__botao {
+    grid-column: auto;
+  }
+}

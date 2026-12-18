@@ -1,0 +1,22 @@
+{
+  "name": "recygo",
+  "version": "1.0.0",
+  "description": "RecyGo: reciclagem gamificada em condomínios (TI 1 - PUC Minas). Front-end em HTML/CSS/JS e back-end com JSON Server.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "keywords": [
+    "reciclagem",
+    "gamificacao",
+    "condominios",
+    "json-server"
+  ],
+  "author": "Equipe RecyGo - Engenharia de Software PUC Minas",
+  "license": "CC-BY-4.0",
+  "dependencies": {
+    "express": "^4.17.1",
+    "json-server": "^0.17.4"
+  }
+}

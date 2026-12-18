@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Síndico — RecyGo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-icon active" title="Painel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+      </svg>
+    </div>
+    <div class="sidebar-icon" title="Sair" id="btnLogout" style="margin-top:auto">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="greeting">
+        <span class="greeting-sub" id="greetingSub">Olá 🌿</span>
+        <span class="greeting-title">Painel do Síndico</span>
+      </div>
+      <div class="top-bar-right">
+        <button class="btn-add-user" id="btnAbrirModal">+ Adicionar morador</button>
+        <div class="avatar-badge" id="avatarBadge">--</div>
+      </div>
+    </div>
+
+    <!-- Profile card -->
+    <div class="profile-card">
+      <div class="profile-left">
+        <div class="profile-avatar" id="profileAvatar">--</div>
+        <div class="profile-info">
+          <div class="profile-name" id="profileNome">Carregando...</div>
+          <div class="profile-meta" id="profileCargo">Síndico</div>
+          <div class="profile-meta" id="profileCondo">—</div>
+        </div>
+      </div>
+      <div class="condo-badge">
+        <span class="condo-label">CONDOMÍNIO</span>
+        <span class="condo-nome" id="condoNome">—</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card green">
+        <div class="stat-label">MORADORES</div>
+        <div class="stat-value mono" id="statMoradores">—</div>
+        <div class="stat-sub">cadastrados</div>
+      </div>
+      <div class="stat-card white">
+        <div class="stat-label">KG ESTE MÊS</div>
+        <div class="stat-value mono" id="statKgMes">— <span class="stat-unit">kg</span></div>
+        <div class="stat-sub">no condomínio</div>
+      </div>
+      <div class="stat-card white">
+        <div class="stat-label">MAIS RECICLADO</div>
+        <div class="stat-value mono" id="statMaterial">—</div>
+        <div class="stat-sub">este mês</div>
+      </div>
+      <div class="stat-card white">
+        <div class="stat-label">ATIVOS NO MÊS</div>
+        <div class="stat-value mono" id="statAtivos">—</div>
+        <div class="stat-sub">moradores</div>
+      </div>
+    </div>
+
+    <!-- Moradores inativos -->
+    <div class="section-card full" id="secaoInativos" style="display:none">
+      <div class="section-heading warning-heading">
+        <span>⚠️ Moradores sem reciclagem há mais de 7 dias</span>
+        <span class="badge-count" id="countInativos">0</span>
+      </div>
+      <div class="inativos-list" id="inativosList"></div>
+    </div>
+
+    <!-- Tabela de moradores -->
+    <div class="section-card full">
+      <div class="section-heading-row">
+        <div class="section-heading">Lista de moradores</div>
+      </div>
+      <div class="table-wrap">
+        <table id="tabelaMoradores">
+          <thead>
+            <tr>
+              <th>Apto</th>
+              <th>Morador</th>
+              <th>Total reciclado</th>
+              <th>Materiais</th>
+              <th>Último dia</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaBody">
+            <tr><td colspan="7" class="loading-cell">Carregando moradores...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal: adicionar morador -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Adicionar morador</h3>
+        <button class="modal-close" id="btnFecharModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Apartamento</label>
+        <input type="text" id="m-apto" placeholder="Ex: 304"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" id="m-nome" placeholder="Nome"/>
+        </div>
+        <div class="form-group">
+          <label>Sobrenome</label>
+          <input type="text" id="m-sobrenome" placeholder="Sobrenome"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="m-email" placeholder="morador@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="m-senha" placeholder="Mínimo 6 caracteres"/>
+      </div>
+
+      <div class="modal-feedback" id="modalFeedback"></div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" id="btnCancelar">Cancelar</button>
+        <button class="btn-confirm" id="btnConfirmarModal">Adicionar morador</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard-sindico.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+.criar-campanha {
+  min-height: 100dvh;
+  background: var(--cor-trilho);
+}
+
+.criar-campanha__conteudo {
+  display: grid;
+  gap: var(--esp-5);
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding-block: var(--esp-6) var(--esp-12);
+}
+
+.criar-campanha__voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  justify-self: start;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--cor-sangue-escuro);
+  text-decoration: none;
+}
+
+.criar-campanha__voltar:hover {
+  color: var(--cor-sangue-profundo);
+  text-decoration: underline;
+}
+
+.criar-campanha__titulo {
+  font-size: var(--titulo-md);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.criar-campanha__subtitulo {
+  max-width: 56ch;
+  margin-top: var(--esp-1);
+  color: var(--cor-tinta-suave);
+}
+
+.criar-campanha__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-6);
+}
+
+.criar-campanha__formulario {
+  display: grid;
+  gap: var(--esp-6);
+  padding: var(--esp-6);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+/* Local de coleta: dado que vem pronto, por isso numa caixa rebaixada e não num campo */
+.criar-campanha__local {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.criar-campanha__local-texto {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-md);
+  background: var(--cor-trilho);
+  font-size: var(--texto-sm);
+  line-height: 1.45;
+}
+
+.criar-campanha__local-texto .icone {
+  flex: none;
+  margin-top: 0.1em;
+  color: var(--cor-tinta-suave);
+}
+
+.criar-campanha__local-texto > span {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.criar-campanha__local-texto > span > span {
+  color: var(--cor-tinta-suave);
+}
+
+.criar-campanha__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--esp-3);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--cor-linha);
+}
+
+/* "Cancelar" é um link com as classes do Botao, que só tem estilo de <button> */
+.criar-campanha__rodape .botao {
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.criar-campanha__lateral {
+  display: grid;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+
+.criar-campanha__previa-titulo {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.criar-campanha__previa-texto {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.criar-campanha__previa {
+  margin-top: var(--esp-2);
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 30rem) {
+  .criar-campanha__rodape .botao {
+    flex: 1 1 100%;
+  }
+}
+
+/* Telas largas: formulário à esquerda, a prévia acompanha a rolagem à direita */
+@media (min-width: 60rem) {
+  .criar-campanha__grade {
+    grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+  }
+
+  .criar-campanha__lateral {
+    position: sticky;
+    top: var(--esp-6);
+  }
+}

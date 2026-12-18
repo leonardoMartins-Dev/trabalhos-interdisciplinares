@@ -1,0 +1,34 @@
+.selo-situacao {
+  /* Mesmos valores de styles/tokens-app.css, que a aplicação não carrega (como em AgendadosPage.css) */
+  --selo-pendente: #8f5200;
+  --selo-pendente-fundo: #fff4e0;
+  --selo-pendente-borda: #f0d29c;
+
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: var(--texto-xs);
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.selo-situacao--pendente {
+  border-color: var(--selo-pendente-borda);
+  background: var(--selo-pendente-fundo);
+  color: var(--selo-pendente);
+}
+
+.selo-situacao--confirmado,
+.selo-situacao--concluido {
+  border-color: #bfdcca;
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+}
+
+.selo-situacao--cancelado {
+  border-color: var(--cor-linha);
+  background: var(--cor-trilho);
+  color: var(--cor-tinta-suave);
+}

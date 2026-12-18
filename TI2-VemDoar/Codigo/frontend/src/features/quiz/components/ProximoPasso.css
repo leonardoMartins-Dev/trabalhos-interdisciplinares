@@ -1,0 +1,33 @@
+.proximo-passo {
+  display: grid;
+  gap: var(--esp-3);
+  min-width: 0;
+  padding: var(--esp-6);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+.proximo-passo__titulo {
+  font-size: var(--titulo-sm);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.proximo-passo__texto {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-suave);
+}
+
+.proximo-passo__acoes {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-2);
+}
+
+.proximo-passo__acoes .botao {
+  padding-block: var(--esp-3);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}

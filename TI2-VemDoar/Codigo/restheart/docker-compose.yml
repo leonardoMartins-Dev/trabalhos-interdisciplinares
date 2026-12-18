@@ -1,0 +1,48 @@
+# MongoDB + RESTHeart do VemDoar. Passo a passo no README.md desta pasta.
+#
+#   docker compose up -d      sobe os dois (o MongoDB fica guardado no volume dados-mongo)
+#   docker compose down       para (os dados continuam no volume)
+#   docker compose down -v    para e APAGA os dados
+#
+# As versões estão fixas de propósito: todo mundo da equipe roda exatamente a mesma coisa.
+name: vemdoar
+
+services:
+  mongodb:
+    image: mongo:7.0
+    # O RESTHeart precisa do MongoDB como replica set, mesmo com uma máquina só
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    volumes: ["dados-mongo:/data/db"]
+    healthcheck:
+      # Inicia o replica set na primeira vez e depois só confere se está de pé
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongodb:27017' }] }).ok }"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  restheart:
+    image: softinstigate/restheart:9.13.1
+    # Ajustes da configuração padrão (cada linha é "caminho->valor"):
+    #   host 0.0.0.0           aceita conexões de fora do contêiner (o navegador)
+    #   key                    chave fixa dos tokens: reiniciar não desloga ninguém (troque antes de publicar)
+    #   account-properties-claims  copia o perfilId da conta para o token, usado nas permissões (acl.json)
+    #   ttl 60                 o token vale 60 minutos
+    #   bruteForceAttackGuard  depois de 5 senhas erradas em 10 s, responde 429
+    environment:
+      RHO: >-
+        /mclient/connection-string->"mongodb://mongodb:27017/?replicaSet=rs0";
+        /http-listener/host->"0.0.0.0";
+        /jwtConfigProvider/key->"vemdoar-chave-de-desenvolvimento-troque-antes-de-publicar";
+        /jwtConfigProvider/account-properties-claims->["perfilId"];
+        /jwtTokenManager/ttl->60;
+        /jwtIssuer/ttl->60;
+        /bruteForceAttackGuard/enabled->true;
+        /bruteForceAttackGuard/max-failed-attempts->5
+    ports: ["8080:8080"]
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+volumes:
+  dados-mongo:

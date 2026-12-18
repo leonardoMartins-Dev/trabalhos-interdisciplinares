@@ -1,0 +1,30 @@
+# Dependências e builds
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Variáveis de ambiente (versione só os .env.example)
+.env
+.env.*
+!.env.example
+
+# Vercel (vínculo local com o projeto)
+.vercel/
+
+# Dados locais do MongoDB/RESTHeart (VemDoar)
+TI2-VemDoar/Codigo/restheart/data/
+TI2-VemDoar/Codigo/restheart/restheart/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+Icon?
+.idea/
+.vscode/*
+!.vscode/extensions.json

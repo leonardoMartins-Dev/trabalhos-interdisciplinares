@@ -1,0 +1,80 @@
+.hemocentro-proximo {
+  overflow: hidden;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+  box-shadow: var(--sombra-aba);
+}
+
+.hemocentro-proximo .inicio-secao__titulo {
+  margin-bottom: var(--esp-3);
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.hemocentro-proximo > .inicio-secao__titulo {
+  padding: var(--esp-5) var(--esp-5) 0;
+}
+
+.hemocentro-proximo .mapa-local {
+  height: 9rem;
+  border-radius: 0;
+}
+
+.hemocentro-proximo__conteudo {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-5);
+}
+
+.hemocentro-proximo__conteudo h3 {
+  font-size: var(--texto-md);
+}
+
+.hemocentro-proximo__conteudo p {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-xs);
+}
+
+.hemocentro-proximo__conteudo dl {
+  display: flex;
+  gap: var(--esp-5);
+  margin: 0;
+}
+
+.hemocentro-proximo__conteudo dl div {
+  display: grid;
+  gap: var(--esp-1);
+}
+
+.hemocentro-proximo__conteudo dt {
+  color: var(--cor-tinta-suave);
+  font-size: var(--texto-xs);
+}
+
+.hemocentro-proximo__conteudo dd {
+  font-weight: 700;
+}
+
+.hemocentro-proximo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  padding-top: var(--esp-2);
+}
+
+.hemocentro-proximo__acoes a {
+  color: var(--cor-sangue-escuro);
+  font-size: var(--texto-xs);
+  font-weight: 650;
+}
+
+.hemocentro-proximo--compacto {
+  box-shadow: none;
+}
+
+.hemocentro-proximo--compacto .hemocentro-proximo__conteudo {
+  padding: var(--esp-4);
+}

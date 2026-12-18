@@ -1,0 +1,55 @@
+.impacto-doacao {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-6);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-xl);
+  background: var(--cor-fundo);
+}
+
+.impacto-doacao__selo {
+  justify-self: start;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #bfdcca;
+  border-radius: 999px;
+  background: var(--cor-sucesso-fundo);
+  font-size: var(--texto-xs);
+  font-weight: 650;
+  color: var(--cor-sucesso);
+}
+
+.impacto-doacao__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-md);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.impacto-doacao__texto {
+  color: var(--cor-tinta-suave);
+  line-height: 1.5;
+}
+
+.impacto-doacao__numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4) var(--esp-8);
+  margin-top: var(--esp-2);
+}
+
+.impacto-doacao__numeros dt {
+  font-size: var(--texto-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-tinta-suave);
+}
+
+.impacto-doacao__numeros dd {
+  margin-top: var(--esp-1);
+  font-family: var(--fonte-display);
+  font-size: var(--titulo-sm);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}

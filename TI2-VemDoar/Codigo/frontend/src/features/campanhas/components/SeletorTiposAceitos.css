@@ -1,0 +1,18 @@
+/* A matriz e as caixas vêm de SeletorTipoSanguineo.css; aqui só o que muda na campanha */
+
+/* 4 colunas (A, B, AB, O) × 2 linhas (Rh+, Rh−), sem a coluna do "Não sei" */
+.tipos__grade.tipos-aceitos__grade {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tipos-aceitos__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-1) var(--esp-4);
+}
+
+.tipos-aceitos__atalho {
+  font-size: var(--texto-xs);
+}
